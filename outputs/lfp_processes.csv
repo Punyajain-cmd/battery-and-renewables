@@ -1,0 +1,22 @@
+order,name,line_step,what,machine_id,in_dry_room
+1,receive,,"Accept LFP, graphite, foil, separator, electrolyte, and cans from the feedstock plants against the receiving windows. A failed lot does not enter the mixer.",,False
+2,mix cathode,mix,"Disperse carbon-coated LFP, carbon black, and PVDF in NMP. Dose by mass. Pull bubbles out before the coater.",mixer,False
+3,mix anode,mix,"Disperse graphite, CMC, and SBR in water. Dose by mass. No extra carbon black unless a finished anode fails the resistance check.",mixer,False
+4,coat cathode,coat,"Meter cathode slurry through one slot die onto aluminum foil. Coat one side, dry, then coat the other side on the same coater.",coater,False
+5,dry cathode,dry,Drive NMP out of the cathode coat in the coater oven. Condense it from the exhaust. Roller-support the web from the dry side.,coater,False
+6,coat anode,coat,"Meter anode slurry through one slot die onto copper foil. Coat one side, dry, then coat the other side on the anode coater.",coater,False
+7,dry anode,dry,Drive water out of the anode coat in the coater oven. Exhaust stays off the NMP still.,coater,False
+8,calender cathode,calender,Compress the dry cathode coat between two rolls to the thickness the cell design needs.,calender,False
+9,calender anode,calender,Compress the dry anode coat on its own rolls. Copper dust does not share a roll with the cathode.,calender,False
+10,slit,slit,Shear the wide rolls to cell width and leave the bare foil margin for the tab. Cathode and anode campaigns share one slitter only with a clean-down and a copper check on the next cathode edge.,slitter,False
+11,vacuum dry,,Heat the slit reels under vacuum and backfill with dry air so residual water does not meet the electrolyte. No yield number is assigned yet.,vacuum_oven,False
+12,stack,stack,Z-fold one separator web through cathode and anode sheets. The anode sheet is larger than the cathode on every edge. The separator is larger than the anode. Stops on the nest set the alignment.,stacker,True
+13,weld tabs,weld,"Ultrasonic-weld the aluminum tab to the cathode foil margins and the copper tab to the anode foil margins, then weld each tab to its own terminal.",ultrasonic_welder,True
+14,insert,weld,"Wrap the stack once so it cannot touch the can, and set it in the can under the cap.",laser_welder,True
+15,weld cap,weld,Laser-weld the cap to the can. The same laser later welds the fill plug. Argon shields the weld.,laser_welder,True
+16,short test,,Check isolation between the two terminals and from each terminal to the can. A shorted cell is not filled.,,True
+17,fill,fill,"Evacuate the cell, meter the electrolyte through the fill port, and weld the plug with the cap laser. The dry-room hold is −50 °C.",filler,True
+18,leak test,,Pressure-decay test the sealed can before formation. No yield number is assigned yet.,leak_tester,False
+19,form,form,"Charge and discharge the cell so the graphite builds a solid-electrolyte interface. The starting protocol is the published FBICRC ranges at 25 °C, charge window 2.5–3.65 V. This line has not confirmed those ranges.",formation_channel,False
+20,age,age,Rest the cell and read the voltage drift. The formation rack and its voltmeter do this. There is no second cycler.,formation_channel,False
+21,grade,grade,Measure capacity and resistance on the same channel design as formation. Ship only cells inside the grade window.,formation_channel,False

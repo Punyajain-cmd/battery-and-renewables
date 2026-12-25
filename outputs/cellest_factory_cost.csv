@@ -1,0 +1,13 @@
+label,format,usd_per_kwh,prismatic_wh_per_kg,contains_nickel,contains_lithium
+NMC811 | graphite,pouch,75.1,250,True,True
+NMC811 | graphite,prismatic,69.2,250,True,True
+NMC811 | graphite,cylindrical,71.0,250,True,True
+LFP | graphite,pouch,62.3,170,False,True
+LFP | graphite,prismatic,56.1,170,False,True
+LFP | graphite,cylindrical,57.7,170,False,True
+NaNFM111 | hard carbon,pouch,62.0,170,True,False
+NaNFM111 | hard carbon,prismatic,54.4,170,True,False
+NaNFM111 | hard carbon,cylindrical,56.7,170,True,False
+NFPP | hard carbon,pouch,65.8,130,False,False
+NFPP | hard carbon,prismatic,57.3,130,False,False
+NFPP | hard carbon,cylindrical,58.7,130,False,False

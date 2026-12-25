@@ -1,0 +1,21 @@
+item,value,unit
+cathode NFPP,97.0,wt% of dry coat
+cathode carbon black,1.0,wt% of dry coat
+cathode CNT,0.1,wt% of dry coat
+cathode PVDF,1.9,wt% of dry coat
+anode hard carbon,95.0,wt% of dry coat
+anode CMC,2.0,wt% of dry coat
+anode SBR,3.0,wt% of dry coat
+collector,aluminum foil on both electrodes,
+electrolyte,"1 M NaPF6 in EC/EMC 3:7 by weight, plus 1 wt% FEC. NaPF6 salt is bought. Salt synthesis stays off this line.",
+fill dew point,-40.0,°C
+formation start,"Rest at room temperature for 24 h. Charge at 0.1C to 1.80 V, then at 0.2C to 3.10 V. Age at least 24 h. This is the conventional protocol from the same pouch-cell study. The faster protocols in that study are comparison results, not this line's result.",
+nfpp_kg,2.694,kg per started kWh
+cathode_carbon_black_kg,0.0278,kg per started kWh
+cnt_kg,0.0028,kg per started kWh
+pvdf_kg,0.0528,kg per started kWh
+cathode_coat_kg,2.7773,kg per started kWh
+hard_carbon_kg,1.1671,kg per started kWh
+cmc_kg,0.0246,kg per started kWh
+sbr_kg,0.0369,kg per started kWh
+anode_coat_kg,1.2285,kg per started kWh

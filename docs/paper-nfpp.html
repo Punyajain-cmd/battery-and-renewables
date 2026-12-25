@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFPP and hard carbon as the lithium-free storage line</title>
+  <style>
+    body { margin: 0; font: 16px/1.55 "Segoe UI", sans-serif; color: #1c1917; background: #fafaf9; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: 1.8rem; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e7e5e4; }
+    a { color: #1d4ed8; }
+    .note { color: #57534e; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">Back to the design page</a></p>
+    <p class="note">Punya Malaiya Jain · Design note, 25 December 2026</p>
+    <h1>NFPP and hard carbon as the lithium-free storage line</h1>
+    <h2>Abstract</h2>
+    <p>NFPP with a hard-carbon anode is the second cell line. It drops lithium, nickel, cobalt, and graphite. CellEst 3.0 prices a prismatic NFPP cell at $57.3/kWh, $1.2/kWh above prismatic LFP. This note adds a planning coat recipe, collector choice, electrolyte, fill hold, and coat bill from a published NFPP pouch cell. Cold capacity and cycle life stay unmeasured on this line.</p>
+    <h2>Electrode balance</h2>
+    <p>NFPP is 128 mAh/g at 3.1 V. Hard carbon is 325 mAh/g at 0.2 V. Cell voltage is 2.90 V. Started cathode mass is 2.694 kg/kWh and started anode mass is 1.167 kg/kWh. Active-material cost is $17.20 per started kWh. That powder figure is not a cell quote.</p>
+    <h2>Planning recipe</h2>
+    <p>The planning coat follows a published 1.03 Ah pouch cell (ChemSusChem, 2025, doi:10.1002/cssc.202500389): cathode 97/1/0.1/1.9 NFPP, carbon black, CNT, and PVDF; anode 95/2/3 hard carbon, CMC, and SBR; both coats on aluminum foil; electrolyte 1 M NaPF6 in EC/EMC 3:7 by weight plus 1 wt% FEC; dry-room hold −40 °C. Formation starts with the conventional protocol from that study. Faster-protocol and cycle figures from that paper are not results from this line.</p>
+    <h2>Planning coat bill per started kWh</h2>
+    <table>
+      <thead><tr><th>Material</th><th>kg</th></tr></thead>
+      <tbody>
+        <tr><td>NFPP</td><td>2.694</td></tr>
+        <tr><td>Cathode coat</td><td>2.777</td></tr>
+        <tr><td>Hard carbon</td><td>1.167</td></tr>
+        <tr><td>Anode coat</td><td>1.229</td></tr>
+      </tbody>
+    </table>
+    <p>Foil, separator, electrolyte, can, tab, and wrap masses stay off this bill. No NFPP cell geometry is attached to the design.</p>
+    <h2>What remains measured</h2>
+    <p>An NFPP lot must reach 128 mAh/g at or below $4.13/kg. A hard-carbon lot must reach 325 mAh/g at or below $5.2/kg. Cold capacity and cycle life are measured on the first NFPP lot. The IEA February 2026 cold-capacity statement is the comparison point, not a plant number. An on-site NFPP powder route is not closed.</p>
+  </main>
+</body>
+</html>

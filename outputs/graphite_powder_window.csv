@@ -1,0 +1,8 @@
+label,unit,minimum,maximum,source
+Reversible capacity,mAh/g,355.0,365.0,Xingyao XYSM-2
+D50,µm,14.0,18.0,"Xingyao XYSM-2, 16 ± 2"
+D90,µm,27.0,33.0,"Xingyao XYSM-2, 30 ± 3"
+Tap density,g/cm³,1.0,1.2,"Xingyao XYSM-2, 1.1 ± 0.1"
+Carbon,wt%,99.95,,Xingyao XYSM-2
+First-cycle efficiency,%,92.0,,Xingyao XYSM-2
+Iron,ppm,,15.0,Xingyao XYSM-2

@@ -1,0 +1,15 @@
+label,unit,minimum,maximum,source
+0.1C discharge capacity,mAh/g,154.0,,Gelon LFP-E80
+First-cycle efficiency,%,95.0,,IBUvolt LFP402
+D50,µm,0.8,1.5,"Overlap of Gelon, DY17, and IBUvolt spec bands"
+D90,µm,,8.0,IBUvolt LFP402
+Moisture,ppm,,1000.0,Gelon LFP-E80 and IBUvolt LFP402
+Magnetic material,ppm,,1.0,Gelon LFP-E80
+Iron,wt%,33.0,35.0,"Gelon LFP-E80, 34.0 ± 1.0"
+Lithium,wt%,4.2,4.6,"Gelon LFP-E80, 4.4 ± 0.2"
+Phosphorus,wt%,19.0,20.0,"Gelon LFP-E80, 19.5 ± 0.5"
+Carbon coat,wt%,1.1,1.5,"Gelon LFP-E80, 1.3 ± 0.2"
+Nickel,ppm,,50.0,Gelon LFP-E80
+Chromium,ppm,,50.0,Gelon LFP-E80
+Copper,ppm,,50.0,Gelon LFP-E80
+Zinc,ppm,,50.0,Gelon LFP-E80

@@ -1,0 +1,24 @@
+name,kind,keep,why
+carbon-coated LFP,in the cell,True,"Cathode host. Made on the LFP plant, then accepted against the powder window. The electrode balance uses 2.083 kg per started kWh."
+carbon black,in the cell,True,Conductive network between LFP particles. LFP itself is a poor conductor. Planning coat: 3 wt% of the dry cathode.
+PVDF,in the cell,True,Cathode binder. Holds the coat on the aluminum foil. Planning coat: 3 wt% of the dry cathode.
+NMP,process only,True,Cathode solvent. Dried out of the coat and recovered. It is not a cell ingredient.
+aluminum foil,in the cell,True,Cathode current collector. Aluminum stays passive at LFP potential. Copper would dissolve there.
+graphite,in the cell,True,"Anode host. Made on the graphite plant, then accepted against the anode window. The electrode balance uses 0.955 kg per started kWh at 360 mAh/g."
+CMC,in the cell,True,Aqueous anode thickener and binder.
+SBR,in the cell,True,Aqueous anode latex binder. CMC alone leaves a brittle coat.
+water,process only,True,Anode solvent. Leaves in the anode oven.
+copper foil,in the cell,True,Anode current collector. Copper does not alloy with lithium. Aluminum would.
+polyethylene separator,in the cell,True,Porous electrical barrier between the coats. Ions pass; the two coats do not touch.
+LiPF6 electrolyte,in the cell,True,"Blended on site: 1 M LiPF6 in EC/EMC 3:7 by weight, plus 2 wt% VC. The salt is the bought feedstock."
+aluminum can,in the cell,True,Prismatic body. Headspace stays in the can so formation gas does not need a degas punch.
+"cap, polymer seal, and vent",in the cell,True,"Closes the can, isolates the terminals, and opens if pressure rises. A sealed can without a vent is not the design."
+aluminum cathode tab,in the cell,True,Joins the cathode foil margins to the aluminum terminal.
+copper anode tab,in the cell,True,Joins the anode foil margins to the copper terminal. No nickel tab.
+polymer wrap,in the cell,True,One wrap so the stack cannot touch the can.
+fill plug,in the cell,True,Closes the fill port after dosing. Welded by the cap laser.
+argon,process only,True,Shield gas for the aluminum weld. Bought in cylinders. No air-separation plant.
+anode carbon black,in the cell,False,Graphite already conducts. Add it only if a finished anode fails the resistance check.
+nickel tab,in the cell,False,"The anode tab is copper, welded to a copper terminal."
+ceramic-coated separator,in the cell,False,"Plain polyethylene is the ion barrier. A ceramic layer is a later safety add, bought as film if a heat test requires it."
+nitrogen supply,process only,False,"Dry air from the dehumidifier blankets the dry room, the vacuum oven, and the electrolyte tank."

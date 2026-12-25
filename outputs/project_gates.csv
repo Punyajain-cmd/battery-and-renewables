@@ -1,0 +1,23 @@
+name,status,why
+cell,closed,"Prismatic LFP at $56.1/kWh. No nickel, cobalt, or rare earths."
+storage alternative,closed,"NFPP stays the second line, at $57.3/kWh."
+motor,closed,"Externally excited if the rotor can be cooled, otherwise induction."
+cell line,closed,"21 processes, 16 cell materials, 14 machine designs."
+feedstock path,closed,23 steps from traded feedstocks to the materials the cell line receives.
+machine models,closed,One editable STEP assembly for each machine design.
+coat recipes,closed,"Cathode 94/3/3 LFP, carbon black, PVDF. Anode 98/1/1 graphite, CMC, SBR."
+electrolyte recipe,closed,"1 M LiPF6 in EC/EMC 3:7 by weight, plus 2 wt% VC."
+fill dew-point hold,closed,"Design hold −50 °C, the warm end of the published extra-dry fill band."
+formation start,closed,The published industrial formation example is the starting protocol.
+cell bill,closed,"Coat, foil, separator, and electrolyte masses per started kWh. Can mass is not on the bill."
+NFPP planning recipe,closed,"Cathode 97/1/0.1/1.9 NFPP, carbon black, CNT, PVDF. Anode 95/2/3 hard carbon, CMC, SBR. Both coats on aluminum foil."
+NFPP electrolyte and fill,closed,"1 M NaPF6 in EC/EMC 3:7 by weight, plus 1 wt% FEC. Dry-room hold −40 °C."
+NFPP coat bill,closed,"Coat masses per started kWh. Foil, separator, and electrolyte masses stay off until an NFPP cell geometry is attached."
+line yield,open,The 90% split is a planning model. Replace it with counted cells.
+LFP lot,open,"On-site powder must pass the receiving window, including 154 mAh/g."
+graphite lot,open,"On-site graphite must pass the Xingyao window, including D50 14–18 µm."
+heat setpoints,open,Starting temperatures are set. The lot locks each setpoint after it passes.
+recipe confirmation,open,"The planning recipes still have to coat, fill, and cycle on this line."
+NFPP powder lot,open,On-site NFPP must reach the CellEst capacity of 128 mAh/g at or below $4.13/kg.
+hard carbon lot,open,Hard carbon must reach the CellEst reference of 325 mAh/g at or below $5.2/kg.
+NFPP cold and cycle,open,The first NFPP lot still has to be measured.
