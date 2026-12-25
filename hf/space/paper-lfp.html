@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prismatic LFP cells from traded feedstocks</title>
+  <style>
+    body { margin: 0; font: 16px/1.55 "Segoe UI", sans-serif; color: #1c1917; background: #fafaf9; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: 1.8rem; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e7e5e4; }
+    a { color: #1d4ed8; }
+    .note { color: #57534e; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">Back to the design page</a></p>
+    <p class="note">Punya Malaiya Jain · Design note, 25 December 2026</p>
+    <h1>Prismatic LFP cells from traded feedstocks</h1>
+    <h2>Abstract</h2>
+    <p>This note records a first-principles design for a prismatic lithium iron phosphate cell line that starts from traded feedstocks and uses no nickel, cobalt, or rare earths in the cell. The first line is prismatic LFP at the CellEst 3.0 China gigafactory cost of $56.1/kWh. NFPP is kept as the lithium-free storage alternative at $57.3/kWh. Motors stay off the cell line: an externally excited machine where the rotor can be cooled, otherwise induction. Planning recipes, heat starts, and the cell bill are labeled as planning. Measurement gates stay open because this line has not run.</p>
+    <h2>Why this cell</h2>
+    <p>CellEst 3.0 prices prismatic cells in its China gigafactory case at $56.1/kWh for LFP, $57.3/kWh for NFPP, $54.4/kWh for NaNFM, and $69.2/kWh for NMC811. NaNFM is cheaper than LFP in that table and still contains nickel, so it is not the first line. The electrode balance uses CellEst Table 1, cell voltage equal to cathode potential minus anode potential, and an N/P ratio of 1.10. Started LFP cathode mass is 2.083 kg/kWh and started graphite mass is 0.955 kg/kWh. Active-material cost is $19.66 per started kWh. Rare earths in the cell are zero.</p>
+    <p>A 1 GWh fleet of 60 kWh packs is 16,667 vehicles. Permanent-magnet motors at 100 kW would use 10.0 t of rare-earth oxide. The cells use none. With rotor cooling the program motor is externally excited, 36.7 kg and 0 kg magnet. Without rotor cooling it is induction, 47.0 kg and 0 kg magnet.</p>
+    <h2>Feedstock path and cell line</h2>
+    <p>Twenty-three feedstock steps turn traded feeds into the materials the cell line receives. LiPF6 salt synthesis stays off the line. The cell line has 21 processes, 16 materials that stay in the cell, and 14 machine designs. Thirty-six STEP assemblies are mechanism models for editing. The calender planning design is 340 kN at the nip and 2.19 µm midspan deflection. That load is machine capability.</p>
+    <h2>Planning bill per started kWh</h2>
+    <table>
+      <thead><tr><th>Material</th><th>kg</th></tr></thead>
+      <tbody>
+        <tr><td>LFP</td><td>2.083</td></tr>
+        <tr><td>Cathode coat</td><td>2.216</td></tr>
+        <tr><td>Graphite</td><td>0.955</td></tr>
+        <tr><td>Anode coat</td><td>0.974</td></tr>
+        <tr><td>Aluminum foil</td><td>0.183</td></tr>
+        <tr><td>Copper foil</td><td>0.381</td></tr>
+        <tr><td>Separator</td><td>0.058</td></tr>
+        <tr><td>Electrolyte</td><td>0.406</td></tr>
+      </tbody>
+    </table>
+    <p>Can, tab, and wrap masses are absent because no published mass is attached to this cell design. On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit.</p>
+    <h2>What remains measured</h2>
+    <p>Counted yield, the LFP lot, the graphite lot, heat-setpoint lock, and recipe confirmation stay open. Heat ranges are published. No setpoint is locked. The LFP calcination sweep starts at 700 °C because a published 650 °C lot reached 151.2 mAh/g, under the 154 mAh/g floor.</p>
+    <h2>Sources</h2>
+    <p>CellEst 3.0, Ruppert et al., Journal of Power Sources Advances 36 (2025) 100190. Ola shareholder letter via Business Today, 13 November 2026. Gelon LFP-E80. IBUvolt LFP402. Xingyao XYSM-2. Warwick LFP formulation study, Batteries 2023. Yang and Wang blade LFP cell design table. FBICRC formation and dry-room tables, 2021. Solvionic E061. HKUST Li &amp; Fung, December 2025. 150 kW motor white paper.</p>
+  </main>
+</body>
+</html>

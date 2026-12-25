@@ -1,0 +1,24 @@
+order,name,machine_id,feedstock,product
+1,precipitate iron phosphate,fepo4_reactor,"iron sulfate, phosphoric acid",FePO4 slurry
+2,filter and wash iron phosphate,filter_press,FePO4 slurry,washed cake
+3,dry iron phosphate,spray_dryer,washed cake,FePO4 powder
+4,mix LFP precursor,lfp_mixer,"FePO4, Li2CO3, glucose",precursor
+5,calcine LFP,lfp_calciner,precursor,LiFePO4/C
+6,mill LFP to the D50 window,jet_mill,LiFePO4/C,cathode powder
+7,calcine coke,coke_calciner,green coke,calcined coke
+8,mill coke,jet_mill,calcined coke,milled coke
+9,graphitize,graphitizer,milled coke,graphite
+10,coat graphite with pitch,pitch_coater,"graphite, coal tar pitch",coated graphite
+11,carbonize the pitch coat,carbonizer,coated graphite,carbon-coated graphite
+12,purify graphite,leach_tank,carbon-coated graphite,washed graphite
+13,dry graphite,graphite_dryer,washed graphite,anode powder
+14,melt aluminum,al_melt,aluminum ingot,melt
+15,cast aluminum strip,twin_roll_caster,melt,cast strip
+16,roll foil and can sheet,foil_mill,cast strip,foil and sheet
+17,anneal aluminum foil,al_anneal,foil,cathode foil
+18,plate copper foil,cu_drum,copper cathode,copper foil
+19,anneal copper foil,cu_anneal,copper foil,anode foil
+20,extrude separator precursor,separator_extruder,polyethylene,precursor film
+21,anneal and stretch separator,separator_stretch,precursor film,separator
+22,draw the can and cap,can_press,aluminum sheet,can and cap
+23,blend electrolyte,electrolyte_blender,"LiPF6, carbonates, additive",electrolyte

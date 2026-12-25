@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery and renewables — prismatic LFP design</title>
+  <style>
+    :root { color-scheme: light; --ink: #1c1917; --muted: #57534e; --line: #e7e5e4; --paper: #fafaf9; --card: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+    main { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+    p, li { color: var(--ink); }
+    .lede, .note { color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+    .stat { background: var(--card); border: 1px solid var(--line); padding: 16px; }
+    .stat strong { display: block; font-size: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    a { color: #1d4ed8; }
+    @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="note">Design note, 25 December 2026. Planning numbers are labeled. This line has not run.</p>
+    <h1>Prismatic LFP cells from traded feedstocks</h1>
+    <p class="lede">The first line is prismatic LFP at $56.1/kWh, with no nickel, cobalt, or rare earths in the cell. NFPP is the lithium-free storage alternative at $57.3/kWh. The motor stays off the cell line.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>14</strong> design choices closed</div>
+      <div class="stat"><strong>8</strong> gates waiting on a measured lot</div>
+      <div class="stat"><strong>36</strong> STEP machine assemblies</div>
+    </div>
+
+    <h2>Closed choices</h2>
+    <table>
+      <thead><tr><th>Choice</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Cell</td><td>Prismatic LFP at $56.1/kWh. Rare earths in the cell: 0.</td></tr>
+        <tr><td>Storage alternative</td><td>Prismatic NFPP at $57.3/kWh. No lithium.</td></tr>
+        <tr><td>Motor, rotor cooling available</td><td>Externally excited synchronous, 36.7 kg, 0 kg magnet.</td></tr>
+        <tr><td>Motor, no rotor cooling</td><td>Induction, 47.0 kg, 0 kg magnet.</td></tr>
+        <tr><td>Cell line</td><td>21 processes, 16 cell materials, 14 machine designs.</td></tr>
+        <tr><td>Feedstock path</td><td>23 steps from traded feedstocks to the cell-line materials.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>LFP planning bill per started kWh</h2>
+    <p class="note">Coat, foil, separator, and electrolyte masses are planning calculations. Can, tab, and wrap masses are not on the bill.</p>
+    <table>
+      <thead><tr><th>Material</th><th>kg per started kWh</th></tr></thead>
+      <tbody>
+        <tr><td>Cathode coat</td><td>2.216</td></tr>
+        <tr><td>Anode coat</td><td>0.974</td></tr>
+        <tr><td>Aluminum foil</td><td>0.183</td></tr>
+        <tr><td>Copper foil</td><td>0.381</td></tr>
+        <tr><td>Separator</td><td>0.058</td></tr>
+        <tr><td>Electrolyte</td><td>0.406</td></tr>
+      </tbody>
+    </table>
+
+    <h2>NFPP planning coat per started kWh</h2>
+    <p class="note">Both coats use aluminum foil. Foil, separator, and electrolyte masses stay off this bill until an NFPP cell geometry is attached.</p>
+    <table>
+      <thead><tr><th>Material</th><th>kg per started kWh</th></tr></thead>
+      <tbody>
+        <tr><td>Cathode coat</td><td>2.777</td></tr>
+        <tr><td>Anode coat</td><td>1.229</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Still measured</h2>
+    <ul>
+      <li>Counted line yield. The 90% split is a planning model.</li>
+      <li>LFP lot, including 154 mAh/g.</li>
+      <li>Graphite lot, including D50 14–18 µm and 355–365 mAh/g.</li>
+      <li>Heat-setpoint lock after a lot passes.</li>
+      <li>Recipe confirmation on this line.</li>
+      <li>NFPP powder lot at 128 mAh/g.</li>
+      <li>Hard-carbon lot at 325 mAh/g.</li>
+      <li>NFPP cold capacity and cycle life.</li>
+    </ul>
+
+    <h2>Papers</h2>
+    <ul>
+      <li><a href="paper-lfp.html">Prismatic LFP cells from traded feedstocks</a></li>
+      <li><a href="paper-nfpp.html">NFPP and hard carbon as the lithium-free storage line</a></li>
+    </ul>
+
+    <h2>Code and data</h2>
+    <p>The model, tests, STEP assemblies, and CSV outputs are in the project repository. A 10 GWh LFP start at the planning yield ships 9 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit.</p>
+  </main>
+</body>
+</html>

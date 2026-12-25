@@ -1,0 +1,31 @@
+id,name,keep,copies,must_have,leave_off
+mixer,planetary mixer,True,2,"Sealed vessel, slow planetary blade, fast disperser disk, load cells, vacuum port, discharge pipe with a magnet bar and a screen.","Sack opener, heating jacket, and a second disperser. One vessel is cathode NMP. The other is anode water. Same drawings."
+coater,slot-die coater with oven,True,2,"Unwind, one slot die, metering pump, roller-supported oven, rewind, bought thickness gauge. The cathode unit adds a condenser on the oven exhaust.","Second die, comma bar, flotation air bars, and an in-line calender. Two passes put coat on both sides."
+calender,two-roll calender,True,2,"Two steel rolls, set gap, unwind, and rewind. A cartridge heater in each roll, because PVDF yields when warm.",Four-roll stack and a separate press for cut sheets. Cathode and anode do not share rolls.
+slitter,shear slitter,True,1,"Paired shear knives, unwind, and a rewind for the strips. Knife positions are set and locked.",Laser slitting and a second slitter. A clean-down and a copper check separate the campaigns.
+vacuum_oven,vacuum oven,True,1,"Chamber, shelves, vacuum pump, heater, dry-air backfill.",Nitrogen purge and a solvent condenser. The coater oven already took the solvent out.
+dehumidifier,desiccant dehumidifier,True,1,"One desiccant wheel, process fan, regeneration heater, ducts, and a bought dew-point probe. One room holds stack, weld, insert, short test, and fill.","A second humidity zone and a nitrogen makeup plant. The fill hold is −50 °C, the warm end of the published extra-dry band."
+stacker,Z-fold stacker,True,1,"Separator unwind, cathode magazine, anode magazine, and a nest with mechanical stops.","Camera, six-axis arm, and a separate notching press. The nest cuts sheets to length."
+ultrasonic_welder,ultrasonic welder,True,1,"Generator, transducer, booster, horn, anvil, and clamp. Two nests: foil to tab, then tab to terminal.",A second welder and an index table.
+laser_welder,gantry laser welder,True,1,"Fiber laser, weld head, two-axis gantry, clamp, argon nozzle. The fume duct joins the dust collector. Two fixtures: cap seam and fill plug.",A six-axis robot and a second laser.
+filler,vacuum filler,True,1,"Electrolyte tank, dose piston, valves, vacuum pump, and one cell nest.",A multi-nozzle manifold.
+formation_channel,formation channel,True,1,"One bidirectional channel: source and sink current, a shunt, cell contacts, and a temperature sensor. Discharge into a resistor. Aging uses the same voltmeter on the rack.","A separate grading cycler and a grid-tie inverter. More channels are copies of this board, and the copy count is not set."
+leak_tester,pressure-decay tester,True,1,A chamber and a pressure sensor around the sealed cell.,A helium mass spectrometer.
+dust_collector,dust collector,True,1,"One fan, one filter, and ducts from the mixers, calenders, slitter, and laser fume.","A second collector on the coater. Cathode oven exhaust goes to the condenser and the still, not into this filter."
+nmp_still,NMP still,True,1,"Column, reboiler, condenser, recovered-solvent tank, and residue tank. Feed is the coater condenser.","A dryer column and molecular sieves, until a moisture check on the recovered NMP fails."
+lfp_kiln,LFP kiln and jet mill,False,0,,"Calcining and milling sit on the feedstock path, not on the cell floor."
+graphitization_furnace,graphitization furnace,False,0,,"A 3000 °C graphitizer sits on the feedstock path, not on the cell floor."
+foil_mill,foil rolling mill,False,0,,"Foil rolling and copper plating sit on the feedstock path, not on the cell floor."
+separator_line,separator stretch line,False,0,,"Separator extrusion and stretch sit on the feedstock path, not on the cell floor."
+electrolyte_plant,electrolyte synthesis plant,False,0,,The blend tank sits on the feedstock path. LiPF6 salt is bought. Salt synthesis stays off this line.
+can_press,can stamping line,False,0,,"Can drawing sits on the feedstock path, not on the cell floor."
+nitrogen_generator,nitrogen generator,False,0,,Dry air covers the room and the tanks. Argon for the laser comes in cylinders.
+winder,electrode winder,False,0,,"This cell is a Z-fold stack, so there is no jelly roll."
+pouch_former,pouch former and degas punch,False,0,,The body is an aluminum can with headspace and a vent.
+notcher,notching press,False,0,,The stacker nest cuts the sheet.
+ball_mill,ball mill,False,0,,Incoming LFP is already at the D50 window. Milling it would leave that window.
+glovebox,glovebox line,False,0,,One dry room is the atmosphere control from stack through fill.
+helium_tester,helium leak detector,False,0,,Pressure decay is the leak test.
+grading_cycler,separate grading cycler,False,0,,Grade on the formation channel.
+agv,AGV and automated warehouse,False,0,,Rolls and cells move on carts. Storage is racks.
+ct_scanner,CT scanner,False,0,,Alignment is the stacker stops. A short test and a leak test gate the cell.

@@ -1,0 +1,25 @@
+label,yield,active_usd_per_good_kwh,ola_cost_index_vs_import,saleable_gwh_from_10gwh_nameplate
+LFP | graphite,0.6,32.77,1.118,6.0
+LFP | graphite,0.7,28.09,1.0,7.0
+LFP | graphite,0.8,24.58,0.911,8.0
+LFP | graphite,0.85,23.13,0.875,8.5
+LFP | graphite,0.9,21.85,0.843,9.0
+LFP | graphite,0.95,20.7,0.814,9.5
+NMC811 | graphite,0.6,62.92,1.118,6.0
+NMC811 | graphite,0.7,53.94,1.0,7.0
+NMC811 | graphite,0.8,47.19,0.911,8.0
+NMC811 | graphite,0.85,44.42,0.875,8.5
+NMC811 | graphite,0.9,41.95,0.843,9.0
+NMC811 | graphite,0.95,39.74,0.814,9.5
+NaNFM111 | hard carbon,0.6,33.99,1.118,6.0
+NaNFM111 | hard carbon,0.7,29.14,1.0,7.0
+NaNFM111 | hard carbon,0.8,25.49,0.911,8.0
+NaNFM111 | hard carbon,0.85,23.99,0.875,8.5
+NaNFM111 | hard carbon,0.9,22.66,0.843,9.0
+NaNFM111 | hard carbon,0.95,21.47,0.814,9.5
+NFPP | hard carbon,0.6,28.66,1.118,6.0
+NFPP | hard carbon,0.7,24.56,1.0,7.0
+NFPP | hard carbon,0.8,21.49,0.911,8.0
+NFPP | hard carbon,0.85,20.23,0.875,8.5
+NFPP | hard carbon,0.9,19.11,0.843,9.0
+NFPP | hard carbon,0.95,18.1,0.814,9.5

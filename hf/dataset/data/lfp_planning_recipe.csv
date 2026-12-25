@@ -1,0 +1,28 @@
+item,value,unit
+cathode LFP,94.0,wt% of dry coat
+cathode carbon black,3.0,wt% of dry coat
+cathode PVDF,3.0,wt% of dry coat
+anode graphite,98.0,wt% of dry coat
+anode CMC,1.0,wt% of dry coat
+anode SBR,1.0,wt% of dry coat
+electrolyte,"1 M LiPF6 in EC/EMC 3:7 by weight, plus 2 wt% VC. Water at or below 20 ppm, the Solvionic E061 moisture limit.",
+fill dew point,-50.0,°C
+formation start,Wet at 25 °C for 6–24 h. First formation at 0.1–0.2C and 25 °C for 10–40 h. Wet again at 25 °C for 12–24 h. Second formation at 0.2–0.5C and 25 °C. Final wet at 40–60 °C for 12–24 h. Charge window 2.5–3.65 V.,
+lfp_kg,2.0833,kg per started kWh
+cathode_carbon_black_kg,0.0665,kg per started kWh
+pvdf_kg,0.0665,kg per started kWh
+cathode_coat_kg,2.2163,kg per started kWh
+graphite_kg,0.9549,kg per started kWh
+cmc_kg,0.0097,kg per started kWh
+sbr_kg,0.0097,kg per started kWh
+anode_coat_kg,0.9743,kg per started kWh
+aluminum_foil_kg,0.1828,kg per started kWh
+copper_foil_kg,0.3811,kg per started kWh
+separator_kg,0.0585,kg per started kWh
+electrolyte_kg,0.4062,kg per started kWh
+heat start LFP calcination,700 °C,"Start of the lot sweep. 650 °C is not used: one published lot at that temperature reached 151.2 mAh/g, under the 154 mAh/g floor."
+heat start cathode coat dry,90 °C,Middle of the 80–100 °C band reported for carbon-coated LFP.
+heat start anode coat dry,80 °C,Inside the published anode drying band. The setpoint stays open.
+heat start electrode vacuum dry,120 °C,The pilot stand-in for the production vacuum dry.
+heat start calender rolls,85 °C,The published pilot calender setpoint.
+heat start formation,25 °C,The published industrial formation temperature.
