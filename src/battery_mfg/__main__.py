@@ -9,7 +9,12 @@ from battery_mfg.balance import DESIGNS, all_rows, ree_oxide_tonnes_for_pm_motor
 from battery_mfg.cellest import CASES, FORMATS, first_line
 from battery_mfg.line import baseline_steps, rollup_totals, scale_to_yield, scrap_rollup
 from battery_mfg.motors import MOTORS, recommend_motor
-from battery_mfg.plant import annual_purchase, nfpp_annual_purchase
+from battery_mfg.plant import (
+    annual_purchase,
+    lfp_precursor_purchase,
+    nfpp_annual_purchase,
+    nfpp_precursor_purchase,
+)
 from battery_mfg.process import (
     COMPONENTS,
     MACHINES,
@@ -20,7 +25,7 @@ from battery_mfg.process import (
 from battery_mfg.design import calender_midspan_deflection_m, calender_nip_force_n
 from battery_mfg.finish import CLOSED, OPEN
 from battery_mfg.heat import HEAT_STEPS
-from battery_mfg.powder import GRAPHITE_LIMITS, LFP_LIMITS
+from battery_mfg.powder import GRAPHITE_LIMITS, HARD_CARBON_LIMITS, LFP_LIMITS, NFPP_LIMITS
 from battery_mfg.raw import RAW_STEPS
 from battery_mfg.nfpp import (
     EES_HOUSING_MM,
@@ -34,6 +39,7 @@ from battery_mfg.nfpp import (
     nfpp_coat_bill_kg_per_started_kwh,
     nfpp_modeled_cell_bill_kg_per_kwh,
 )
+from battery_mfg.nfpp_line import NFPP_COMPONENTS, NFPP_MACHINES, NFPP_PROCESSES
 from battery_mfg.nfpp_raw import NFPP_HEAT_STEPS, NFPP_RAW_STEPS
 from battery_mfg.recipe import (
     ANODE_DRY,
@@ -500,6 +506,103 @@ def main() -> None:
     print(f"Wrote {OUT / 'nfpp_raw_to_cell.csv'}")
     print(f"Wrote {OUT / 'nfpp_heat_treatments.csv'}")
     print(f"Wrote {OUT / 'nfpp_plant_buy.csv'}")
+    _write_csv(
+        OUT / "nfpp_processes.csv",
+        ["order", "name", "line_step", "what", "machine_id", "in_dry_room"],
+        [
+            {
+                "order": process.order,
+                "name": process.name,
+                "line_step": process.line_step,
+                "what": process.what,
+                "machine_id": process.machine_id,
+                "in_dry_room": process.in_dry_room,
+            }
+            for process in NFPP_PROCESSES
+        ],
+    )
+    _write_csv(
+        OUT / "nfpp_components.csv",
+        ["name", "kind", "keep", "why"],
+        [
+            {
+                "name": component.name,
+                "kind": component.kind,
+                "keep": component.keep,
+                "why": component.why,
+            }
+            for component in NFPP_COMPONENTS
+        ],
+    )
+    _write_csv(
+        OUT / "nfpp_machines.csv",
+        ["id", "name", "keep", "copies", "must_have", "leave_off"],
+        [
+            {
+                "id": machine.id,
+                "name": machine.name,
+                "keep": machine.keep,
+                "copies": machine.copies,
+                "must_have": machine.must_have,
+                "leave_off": machine.leave_off,
+            }
+            for machine in NFPP_MACHINES
+        ],
+    )
+    _write_csv(
+        OUT / "nfpp_powder_window.csv",
+        ["label", "unit", "minimum", "maximum", "source"],
+        [
+            {
+                "label": limit.label,
+                "unit": limit.unit,
+                "minimum": "" if limit.minimum is None else limit.minimum,
+                "maximum": "" if limit.maximum is None else limit.maximum,
+                "source": limit.source,
+            }
+            for limit in NFPP_LIMITS
+        ],
+    )
+    _write_csv(
+        OUT / "hard_carbon_window.csv",
+        ["label", "unit", "minimum", "maximum", "source"],
+        [
+            {
+                "label": limit.label,
+                "unit": limit.unit,
+                "minimum": "" if limit.minimum is None else limit.minimum,
+                "maximum": "" if limit.maximum is None else limit.maximum,
+                "source": limit.source,
+            }
+            for limit in HARD_CARBON_LIMITS
+        ],
+    )
+    lfp_precursors = lfp_precursor_purchase(NAMEPLATE_GWH)
+    nfpp_precursors = nfpp_precursor_purchase(NAMEPLATE_GWH)
+    _write_csv(
+        OUT / "lfp_precursor_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        lfp_precursors,
+    )
+    _write_csv(
+        OUT / "nfpp_precursor_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        nfpp_precursors,
+    )
+    print(f"NFPP cell line: {len(NFPP_PROCESSES)} processes, aluminum on both electrodes")
+    print("LFP precursor buy, net of recoat")
+    for row in lfp_precursors:
+        print(f"  {row['material']:<14} net {row['net_tonnes']:8.1f} t")
+    print("NFPP precursor buy, net of recoat")
+    for row in nfpp_precursors:
+        print(f"  {row['material']:<14} net {row['net_tonnes']:8.1f} t")
+    print(f"Wrote {OUT / 'nfpp_processes.csv'}")
+    print(f"Wrote {OUT / 'nfpp_components.csv'}")
+    print(f"Wrote {OUT / 'nfpp_machines.csv'}")
+    print(f"Wrote {OUT / 'nfpp_powder_window.csv'}")
+    print(f"Wrote {OUT / 'hard_carbon_window.csv'}")
+    print(f"Wrote {OUT / 'lfp_precursor_buy.csv'}")
+    print(f"Wrote {OUT / 'nfpp_precursor_buy.csv'}")
 
 
 if __name__ == "__main__":

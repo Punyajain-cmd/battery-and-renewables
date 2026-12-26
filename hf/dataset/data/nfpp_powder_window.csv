@@ -1,0 +1,11 @@
+label,unit,minimum,maximum,source
+Discharge capacity,mAh/g,128.0,,CellEst 3.0 Table 1
+First-cycle efficiency,%,87.0,,Gelon NFPP-A2
+D50,µm,,6.0,Gelon NFPP-A2
+D90,µm,,12.0,Gelon NFPP-A2
+Moisture,ppm,,1000.0,Gelon NFPP-A2
+Magnetic material,ppm,,1.5,Gelon NFPP-A2
+Sodium,wt%,13.5,15.5,"Gelon NFPP-A2, 14.5 ± 1.0"
+Iron,wt%,23.0,27.0,"Gelon NFPP-A2, 25.0 ± 2.0"
+Phosphorus,wt%,17.5,20.5,"Gelon NFPP-A2, 19.0 ± 1.5"
+Carbon coat,wt%,1.1,1.5,"Gelon NFPP-A2, 1.30 ± 0.20"

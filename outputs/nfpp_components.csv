@@ -1,0 +1,23 @@
+name,kind,keep,why
+NFPP,in the cell,True,"Cathode host. Made on the NFPP plant, then accepted against the NFPP window."
+carbon black,in the cell,True,Cathode conductor. Planning coat: 1 wt% of the dry cathode.
+CNT,in the cell,True,Cathode conductor. Planning coat: 0.1 wt% of the dry cathode.
+PVDF,in the cell,True,Cathode binder. Planning coat: 1.9 wt% of the dry cathode.
+NMP,process only,True,Cathode solvent. Dried out of the coat and recovered.
+aluminum foil,in the cell,True,Current collector on both electrodes. Sodium does not require copper.
+hard carbon,in the cell,True,"Anode host. Made from pitch, then accepted against the hard-carbon window."
+CMC,in the cell,True,Aqueous anode thickener and binder.
+SBR,in the cell,True,Aqueous anode latex binder.
+water,process only,True,Anode solvent. Leaves in the anode oven.
+polyethylene separator,in the cell,True,Porous electrical barrier between the coats.
+NaPF6 electrolyte,in the cell,True,"1 M NaPF6 in EC/EMC 3:7 by weight, plus 1 wt% FEC. The salt is bought."
+aluminum can,in the cell,True,Prismatic body.
+"cap, polymer seal, and vent",in the cell,True,"Closes the can, isolates the terminals, and opens if pressure rises."
+aluminum cathode tab,in the cell,True,Joins the cathode foil margins to the terminal.
+aluminum anode tab,in the cell,True,Joins the anode foil margins to the terminal. No copper tab.
+polymer wrap,in the cell,True,One wrap so the stack cannot touch the can.
+fill plug,in the cell,True,Closes the fill port after dosing.
+argon,process only,True,Shield gas for the aluminum weld.
+copper foil,in the cell,False,Sodium does not require a copper anode collector.
+copper anode tab,in the cell,False,The anode tab is aluminum on this line.
+nickel tab,in the cell,False,Neither electrode uses a nickel tab.

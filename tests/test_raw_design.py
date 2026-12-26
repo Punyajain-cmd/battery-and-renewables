@@ -5,7 +5,7 @@ from pathlib import Path
 
 from battery_mfg.design import calender_midspan_deflection_m, calender_nip_force_n
 from battery_mfg.heat import HEAT_STEPS, unlocked_heat_steps
-from battery_mfg.finish import OPEN, missing_step_files
+from battery_mfg.finish import CLOSED, OPEN, missing_step_files
 from battery_mfg.raw import RAW_STEPS, machine_ids
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,7 @@ class RawDesignTests(unittest.TestCase):
 
     def test_measured_gates_stay_open(self):
         self.assertEqual(len(OPEN), 8)
+        self.assertEqual(len(CLOSED), 20)
         self.assertTrue(all(gate.status == "open" for gate in OPEN))
 
     def test_step_files_are_closed_assemblies(self):

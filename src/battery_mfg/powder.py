@@ -16,6 +16,11 @@ a long-cycle artificial graphite with an accept/reject spec. That
 datasheet lists the grade for 3C cells. The balance model still sizes
 the anode at the CellEst capacity of 360 mAh/g, which sits inside the
 355–365 mAh/g band.
+
+The NFPP physical window is the Gelon NFPP-A2 listing. Capacity stays
+the CellEst floor of 128 mAh/g, so a Gelon 95 mAh/g lot still fails.
+The hard-carbon physical window is the NHC-B1 listing. Capacity stays
+the CellEst floor of 325 mAh/g, so a typical 324.6 mAh/g lot still fails.
 """
 
 from __future__ import annotations
@@ -86,3 +91,46 @@ GRAPHITE_LIMITS: tuple[Limit, ...] = (
 
 def graphite_lot_accepted(lot: dict[str, float], usd_per_kg: float) -> bool:
     return not failing_limits(lot, GRAPHITE_LIMITS) and usd_per_kg <= GRAPHITE_USD_PER_KG
+
+
+# Gelon NFPP-A2 physical window, December 2026 listing. Capacity stays
+# the CellEst floor of 128 mAh/g. Gelon's own discharge floor is 95 mAh/g,
+# so a lot that only meets the Gelon sheet still fails this line.
+NFPP_USD_PER_KG = 4.13
+NFPP_LIMITS: tuple[Limit, ...] = (
+    Limit("discharge_mah_per_g", "Discharge capacity", "mAh/g", 128.0, None, "CellEst 3.0 Table 1"),
+    Limit("first_cycle_efficiency_pct", "First-cycle efficiency", "%", 87.0, None, "Gelon NFPP-A2"),
+    Limit("d50_um", "D50", "µm", None, 6.0, "Gelon NFPP-A2"),
+    Limit("d90_um", "D90", "µm", None, 12.0, "Gelon NFPP-A2"),
+    Limit("moisture_ppm", "Moisture", "ppm", None, 1000.0, "Gelon NFPP-A2"),
+    Limit("magnetic_ppm", "Magnetic material", "ppm", None, 1.5, "Gelon NFPP-A2"),
+    Limit("sodium_wt_pct", "Sodium", "wt%", 13.5, 15.5, "Gelon NFPP-A2, 14.5 ± 1.0"),
+    Limit("iron_wt_pct", "Iron", "wt%", 23.0, 27.0, "Gelon NFPP-A2, 25.0 ± 2.0"),
+    Limit("phosphorus_wt_pct", "Phosphorus", "wt%", 17.5, 20.5, "Gelon NFPP-A2, 19.0 ± 1.5"),
+    Limit("carbon_wt_pct", "Carbon coat", "wt%", 1.1, 1.5, "Gelon NFPP-A2, 1.30 ± 0.20"),
+)
+
+# NHC-B1 physical window from the Xnergy listing. Capacity stays the
+# CellEst floor of 325 mAh/g. The NHC-B1 typical capacity is 324.6 mAh/g,
+# so a typical lot of that grade still fails this line. Kuraray Type 2
+# sodium discharge near 298 mAh/g also fails.
+HARD_CARBON_USD_PER_KG = 5.2
+HARD_CARBON_LIMITS: tuple[Limit, ...] = (
+    Limit("reversible_mah_per_g", "Sodium reversible capacity", "mAh/g", 325.0, None, "CellEst 3.0 Table 1"),
+    Limit("first_cycle_efficiency_pct", "First-cycle efficiency", "%", 92.0, None, "NHC-B1"),
+    Limit("d50_um", "D50", "µm", 8.0, 11.0, "NHC-B1"),
+    Limit("d90_um", "D90", "µm", 14.0, 22.0, "NHC-B1"),
+    Limit("moisture_pct", "Moisture", "%", None, 0.2, "NHC-B1"),
+    Limit("ash_pct", "Ash", "%", None, 1.0, "NHC-B1"),
+    Limit("tap_density_g_per_cm3", "Tap density", "g/cm³", 0.75, None, "NHC-B1"),
+    Limit("ssa_m2_per_g", "Specific surface area", "m²/g", 2.0, 6.0, "NHC-B1"),
+)
+
+
+def nfpp_window_accepted(lot: dict[str, float], usd_per_kg: float) -> bool:
+    return not failing_limits(lot, NFPP_LIMITS) and usd_per_kg <= NFPP_USD_PER_KG
+
+
+def hard_carbon_window_accepted(lot: dict[str, float], usd_per_kg: float) -> bool:
+    return not failing_limits(lot, HARD_CARBON_LIMITS) and usd_per_kg <= HARD_CARBON_USD_PER_KG
+

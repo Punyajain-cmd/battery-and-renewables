@@ -22,9 +22,17 @@ The first factory line is prismatic LFP. NFPP is the second line for storage, $1
 
 The same module holds the EES 2025 modeled prismatic cell bill: housing 1.401 kg, electrolyte 1.835 kg, and separator 0.188 kg per modeled kWh, from Table 3 masses divided by 235.6 Wh. That modeled cell uses a different coat from the ChemSusChem planning coat. Read `outputs/nfpp_planning_recipe.csv`.
 
+## Cell line
+
+`src/battery_mfg/nfpp_line.py` is the 21-step NFPP cell line. Both electrodes use aluminum foil and aluminum tabs. Copper foil and the copper anode tab stay off this line. The fill hold is −40 °C. The line reuses the same 14 machine designs as the LFP line. Read `outputs/nfpp_processes.csv`, `outputs/nfpp_components.csv`, and `outputs/nfpp_machines.csv`.
+
+## Receiving windows
+
+NFPP must pass `outputs/nfpp_powder_window.csv`: CellEst 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window. A Gelon 95 mAh/g lot still fails. Hard carbon must pass `outputs/hard_carbon_window.csv`: CellEst 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window. A typical 324.6 mAh/g lot still fails.
+
 ## Feedstock path
 
-`src/battery_mfg/nfpp_raw.py` is the 18-step path from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought. Heat steps are unlocked. A 10 GWh start on the planning yield buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. Read `outputs/nfpp_raw_to_cell.csv` and `outputs/nfpp_plant_buy.csv`.
+`src/battery_mfg/nfpp_raw.py` is the 18-step path from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought. Heat steps are unlocked. A 10 GWh start on the planning yield buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. The stoichiometric precursor buy is 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, 3,274 t glucose, and 17,459 t pitch, plus the FePO4 precursors. Read `outputs/nfpp_raw_to_cell.csv`, `outputs/nfpp_plant_buy.csv`, and `outputs/nfpp_precursor_buy.csv`.
 
 ## Still measured on the first lot
 

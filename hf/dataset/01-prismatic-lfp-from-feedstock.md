@@ -45,6 +45,8 @@ The can shell uses the Yang and Wang blade-cell outer size of 118 × 905 × 13.5
 
 On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh. After an 80% recoat credit, the buy is 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon. Nickel, cobalt, and rare earths are 0 t. The 90% split is a planning model fitted to public yield statements. Counted cells replace it.
 
+The same net cathode powder, scaled by the EES 2025 stoichiometric factors with no processing losses, buys 18,434 t FePO4, 4,457 t Li2CO3, and 2,633 t glucose. Making that FePO4 buys 18,434 t FeSO4, 11,982 t H3PO4, and 2,028 t H2O2. Those figures are planning precursor masses. They are not a weighed plant inventory.
+
 ## 4. Heat treatments
 
 Twenty heat steps have published ranges. None is locked. LFP calcination stays inside 600–750 °C under inert gas. A published 650 °C lot reached 151.2 mAh/g, under the 154 mAh/g receiving floor, so 650 °C is not the setpoint. The lot sweep starts at 700 °C. Cathode coat dry starts at 90 °C, anode coat dry at 80 °C, vacuum dry at 120 °C, calender rolls at 85 °C, and formation at 25 °C. The lot locks each setpoint after it passes.
@@ -62,6 +64,7 @@ The LFP powder must pass the receiving window, including 154 mAh/g, at or below 
 - Warwick LFP formulation study, Batteries 2023, for the 94 wt% cathode floor.
 - Yang and Wang blade LFP cell design table for foil thickness, areal capacity, sheet size, outer size, and modeled cell weight.
 - BYD Blade 0.3 mm aluminum case, cited from patents in Cell Reports Physical Science, 2026; 0.3 mm side wall on a 135 Ah Blade teardown, Cell Reports Physical Science, 2025.
+- Voß et al., Energy & Environmental Science, 2025, doi:10.1039/d5ee00415b, SI Tables S31 and S32, stoichiometric LFP and FePO4 precursor factors.
 - FBICRC formation and dry-room tables, 2021.
 - Solvionic E061 water limit.
 - HKUST Li & Fung supply-chain report, December 2025, for rare-earth oxide per 100 kW of permanent-magnet motor.

@@ -22,4 +22,4 @@ Price the on-site powder against imported LFP at the CellEst reference of $6/kg.
 
 ## Measure
 
-Kilograms of lithium, iron, phosphorus, and anode carbon per good kWh, and the share of each kilogram made on site. The electrode-balance model in `src/battery_mfg` is the starting bill.
+Kilograms of lithium, iron, phosphorus, and anode carbon per good kWh, and the share of each kilogram made on site. The electrode-balance model in `src/battery_mfg` is the starting bill. The stoichiometric precursor buy for a 10 GWh start is in `outputs/lfp_precursor_buy.csv`: 18,434 t FePO4, 4,457 t Li2CO3, 2,633 t glucose, 18,434 t FeSO4, 11,982 t H3PO4, and 2,028 t H2O2, net of recoat. Those factors are EES 2025 SI Tables S31 and S32, with no processing losses.

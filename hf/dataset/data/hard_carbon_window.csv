@@ -1,0 +1,9 @@
+label,unit,minimum,maximum,source
+Sodium reversible capacity,mAh/g,325.0,,CellEst 3.0 Table 1
+First-cycle efficiency,%,92.0,,NHC-B1
+D50,µm,8.0,11.0,NHC-B1
+D90,µm,14.0,22.0,NHC-B1
+Moisture,%,,0.2,NHC-B1
+Ash,%,,1.0,NHC-B1
+Tap density,g/cm³,0.75,,NHC-B1
+Specific surface area,m²/g,2.0,6.0,NHC-B1

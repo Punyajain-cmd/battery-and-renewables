@@ -43,6 +43,10 @@ CLOSED = (
     Gate("NFPP electrolyte and fill", "closed", "1 M NaPF6 in EC/EMC 3:7 by weight, plus 1 wt% FEC. Dry-room hold −40 °C."),
     Gate("NFPP coat bill", "closed", "ChemSusChem coat masses per started kWh."),
     Gate("NFPP modeled cell bill", "closed", "EES 2025 Table 3 prismatic NFPP masses, including foil, separator, electrolyte, and 330 g housing, divided by 235.6 Wh. Modeled cell, not a measured cell."),
+    Gate("NFPP cell line", "closed", "21 processes on the same 14 machine designs. Both electrodes use aluminum foil and aluminum tabs. Fill hold −40 °C."),
+    Gate("NFPP receiving window", "closed", "CellEst capacity floor 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window. A Gelon 95 mAh/g lot still fails."),
+    Gate("hard carbon receiving window", "closed", "CellEst capacity floor 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window. A typical 324.6 mAh/g lot still fails."),
+    Gate("precursor buy", "closed", "EES 2025 stoichiometric precursor masses for LFP, FePO4, NFPP, and pitch hard carbon, net of recoat."),
 )
 
 OPEN = (

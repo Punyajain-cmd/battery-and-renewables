@@ -18,7 +18,15 @@ from battery_mfg.nfpp import (
 )
 from battery_mfg.nfpp_raw import NFPP_HEAT_STEPS, NFPP_RAW_STEPS, nfpp_machine_ids, unlocked_nfpp_heat_steps
 from battery_mfg.finish import missing_step_files
-from battery_mfg.plant import nfpp_annual_purchase
+from battery_mfg.nfpp_line import (
+    NFPP_COMPONENTS,
+    NFPP_MACHINES,
+    NFPP_PROCESSES,
+    nfpp_cell_components,
+    nfpp_machine_design_count,
+)
+from battery_mfg.plant import lfp_precursor_purchase, nfpp_annual_purchase, nfpp_precursor_purchase
+from battery_mfg.powder import hard_carbon_window_accepted, nfpp_window_accepted
 
 
 class NfppPlanningTests(unittest.TestCase):
@@ -71,6 +79,63 @@ class NfppPlanningTests(unittest.TestCase):
         self.assertEqual(rows["Li"]["net_tonnes"], 0.0)
         self.assertEqual(rows["Ni"]["net_tonnes"], 0.0)
         self.assertEqual(rows["rare_earth"]["net_tonnes"], 0.0)
+
+    def test_nfpp_cell_line_drops_copper(self):
+        self.assertEqual(len(NFPP_PROCESSES), 21)
+        self.assertEqual(nfpp_machine_design_count(), 14)
+        names = {component.name for component in nfpp_cell_components()}
+        self.assertIn("aluminum anode tab", names)
+        self.assertNotIn("copper foil", names)
+        dropped = {component.name for component in NFPP_COMPONENTS if not component.keep}
+        self.assertIn("copper foil", dropped)
+        fill = next(process for process in NFPP_PROCESSES if process.name == "fill")
+        self.assertIn("−40", fill.what)
+        self.assertEqual(len(nfpp_cell_components()), 16)
+        notes = " ".join(machine.leave_off for machine in NFPP_MACHINES)
+        self.assertIn("−40", notes)
+        self.assertNotIn("copper check", notes)
+        self.assertNotIn("−50", notes)
+
+    def test_receiving_windows_keep_the_cellest_floors(self):
+        nfpp_lot = {
+            "discharge_mah_per_g": 128.0,
+            "first_cycle_efficiency_pct": 87.0,
+            "d50_um": 6.0,
+            "d90_um": 12.0,
+            "moisture_ppm": 1000.0,
+            "magnetic_ppm": 1.5,
+            "sodium_wt_pct": 14.5,
+            "iron_wt_pct": 25.0,
+            "phosphorus_wt_pct": 19.0,
+            "carbon_wt_pct": 1.3,
+        }
+        self.assertTrue(nfpp_window_accepted(nfpp_lot, 4.13))
+        short = dict(nfpp_lot)
+        short["discharge_mah_per_g"] = 95.0
+        self.assertFalse(nfpp_window_accepted(short, 4.13))
+        carbon_lot = {
+            "reversible_mah_per_g": 325.0,
+            "first_cycle_efficiency_pct": 92.0,
+            "d50_um": 8.5,
+            "d90_um": 15.0,
+            "moisture_pct": 0.2,
+            "ash_pct": 1.0,
+            "tap_density_g_per_cm3": 0.75,
+            "ssa_m2_per_g": 5.0,
+        }
+        self.assertTrue(hard_carbon_window_accepted(carbon_lot, 5.2))
+        typical = dict(carbon_lot)
+        typical["reversible_mah_per_g"] = 324.6
+        self.assertFalse(hard_carbon_window_accepted(typical, 5.2))
+
+    def test_precursor_buy_includes_soda_ash_and_pitch(self):
+        rows = {row["material"]: row for row in nfpp_precursor_purchase(10.0)}
+        self.assertGreater(rows["Na2CO3"]["net_tonnes"], 0.0)
+        self.assertGreater(rows["pitch"]["net_tonnes"], 0.0)
+        self.assertGreater(rows["FeSO4"]["net_tonnes"], 0.0)
+        lfp_rows = {row["material"]: row for row in lfp_precursor_purchase(10.0)}
+        self.assertGreater(lfp_rows["Li2CO3"]["net_tonnes"], 0.0)
+        self.assertGreater(lfp_rows["FePO4"]["net_tonnes"], lfp_rows["Li2CO3"]["net_tonnes"])
 
 
 if __name__ == "__main__":

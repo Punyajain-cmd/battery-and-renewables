@@ -1,0 +1,22 @@
+order,name,line_step,what,machine_id,in_dry_room
+1,receive,,"Accept NFPP, hard carbon, aluminum foil, separator, electrolyte, and cans against the receiving windows. A failed lot does not enter the mixer.",,False
+2,mix cathode,mix,"Disperse NFPP, carbon black, CNT, and PVDF in NMP. Dose by mass. Pull bubbles out before the coater.",mixer,False
+3,mix anode,mix,"Disperse hard carbon, CMC, and SBR in water. Dose by mass.",mixer,False
+4,coat cathode,coat,"Meter cathode slurry through one slot die onto aluminum foil. Coat one side, dry, then coat the other side on the same coater.",coater,False
+5,dry cathode,dry,Drive NMP out of the cathode coat in the coater oven. Condense it from the exhaust.,coater,False
+6,coat anode,coat,"Meter anode slurry through one slot die onto aluminum foil. Coat one side, dry, then coat the other side on the anode coater.",coater,False
+7,dry anode,dry,Drive water out of the anode coat in the coater oven. Exhaust stays off the NMP still.,coater,False
+8,calender cathode,calender,Compress the dry cathode coat between two rolls to the thickness the cell design needs.,calender,False
+9,calender anode,calender,"Compress the dry anode coat on its own rolls. The anode foil is aluminum, so copper dust is not on this line.",calender,False
+10,slit,slit,"Shear the wide rolls to cell width and leave the bare foil margin for the tab. Both electrodes are aluminum, so the slitter does not need a copper clean-down.",slitter,False
+11,vacuum dry,,Heat the slit reels under vacuum and backfill with dry air so residual water does not meet the electrolyte.,vacuum_oven,False
+12,stack,stack,Z-fold one separator web through cathode and anode sheets.,stacker,True
+13,weld tabs,weld,"Ultrasonic-weld an aluminum tab to each electrode's foil margins, then weld each tab to its terminal.",ultrasonic_welder,True
+14,insert,weld,"Wrap the stack once so it cannot touch the can, and set it in the can under the cap.",laser_welder,True
+15,weld cap,weld,Laser-weld the cap to the can. The same laser later welds the fill plug. Argon shields the weld.,laser_welder,True
+16,short test,,Check isolation between the two terminals and from each terminal to the can. A shorted cell is not filled.,,True
+17,fill,fill,"Evacuate the cell, meter the electrolyte through the fill port, and weld the plug. The dry-room hold is −40 °C.",filler,True
+18,leak test,,Pressure-decay test the sealed can before formation.,leak_tester,False
+19,form,form,"Rest 24 h, charge at 0.1C to 1.80 V, then at 0.2C to 3.10 V. This is the conventional ChemSusChem start. This line has not confirmed it.",formation_channel,False
+20,age,age,Age at least 24 h and read the voltage drift on the formation channel.,formation_channel,False
+21,grade,grade,Measure capacity and resistance on the same channel design as formation.,formation_channel,False

@@ -13,8 +13,9 @@ modeled cell uses a 96/2/2 cathode and a hard-carbon anode that includes
 carbon black. Those fractions stay labeled as the modeled cell. They do
 not replace the ChemSusChem planning coat.
 
-Hard-carbon acceptance uses the CellEst 3.0 Table 1 reference of
-325 mAh/g and $5.2/kg. No fuller hard-carbon datasheet window is attached.
+Capacity and price gates stay on the CellEst 3.0 Table 1 references:
+NFPP 128 mAh/g and $4.13/kg, hard carbon 325 mAh/g and $5.2/kg.
+The fuller receiving windows live in powder.py.
 """
 
 from __future__ import annotations
