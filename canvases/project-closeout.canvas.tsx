@@ -16,7 +16,8 @@ const closed = [
   ["NFPP cell line", "21 processes on the same 14 machine designs. Aluminum foil and aluminum tabs on both electrodes."],
   ["NFPP receiving window", "CellEst 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window."],
   ["Hard carbon receiving window", "CellEst 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window."],
-  ["Precursor buy", "EES 2025 stoichiometric masses for LFP, FePO4, NFPP, and pitch hard carbon, net of recoat."],
+  ["Precursor buy", "EES 2025 stoichiometric masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat."],
+  ["Cell material buy", "10 GWh planning buy of coats, foils, separator, electrolyte, and cans. Tab and wrap stay off."],
 ];
 
 const open = [
@@ -49,9 +50,11 @@ const precursors = [
   ["LFP FePO4", "18,434", "0.91 kg per kg carbon-coated LFP"],
   ["LFP Li2CO3", "4,457", "0.22 kg per kg carbon-coated LFP"],
   ["LFP glucose", "2,633", "0.13 kg per kg carbon-coated LFP"],
-  ["LFP FeSO4", "18,434", "1.00 kg per kg FePO4"],
-  ["LFP H3PO4", "11,982", "0.65 kg per kg FePO4"],
-  ["LFP H2O2", "2,028", "0.11 kg per kg FePO4"],
+  ["LFP FeSO4", "20,257", "1.00 kg per 0.91 kg FePO4"],
+  ["LFP H3PO4", "13,167", "0.65 kg per 0.91 kg FePO4"],
+  ["LFP H2O2", "2,228", "0.11 kg per 0.91 kg FePO4"],
+  ["LFP NaOH", "5,469", "0.27 kg per 0.91 kg FePO4"],
+  ["Graphite green coke", "10,946", "1.179 kg per kg synthetic graphite"],
   ["NFPP FePO4", "18,074", "0.690 kg per kg carbon-coated NFPP"],
   ["NFPP Na2CO3", "8,461", "0.323 kg per kg carbon-coated NFPP"],
   ["NFPP H3PO4", "3,903", "0.149 kg per kg carbon-coated NFPP"],
@@ -65,18 +68,18 @@ export default function ProjectCloseout() {
       <Stack gap={8}>
         <H1>Battery manufacturing project close-out</H1>
         <Text tone="secondary">
-          Design status on 26 Dec 2026. Recipes, bills, and precursor masses are planning starts from published formulations, modeled cells, and stoichiometric factors. Open items need a measured lot from this line.
+          Finished design on 27 Dec 2026. Recipes, bills, and precursor masses are planning starts from published formulations, modeled cells, and stoichiometric factors. Open items need a measured lot from this line.
         </Text>
       </Stack>
 
       <Grid columns={3} gap={16}>
-        <Stat value="20" label="Design choices closed" />
+        <Stat value="21" label="Design choices closed" />
         <Stat value="8" label="Gates waiting on a measured lot" />
         <Stat value="41" label="STEP machine assemblies" />
       </Grid>
 
       <Callout tone="info" title="What finished means here">
-        Chemistry, both feedstock paths, both cell lines, machine models, LFP recipes, the LFP cell bill, the NFPP planning coat, the modeled NFPP prismatic bill, the NFPP and hard-carbon receiving windows, and the stoichiometric precursor buys are specified. Yield, powder acceptance, heat-setpoint lock, recipe confirmation, and the NFPP lot stay open because this line has not run.
+        This is the finished design. Chemistry, both feedstock paths, both cell lines, machine models, recipes, bills, receiving windows, precursor buys, and cell-material buys are specified. Yield, powder acceptance, heat-setpoint lock, recipe confirmation, and the NFPP lot stay open because this line has not run. Tab and wrap masses stay off because no published gram mass is attached.
       </Callout>
 
       <Stack gap={12}>

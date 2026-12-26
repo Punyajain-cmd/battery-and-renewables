@@ -25,7 +25,14 @@ from battery_mfg.nfpp_line import (
     nfpp_cell_components,
     nfpp_machine_design_count,
 )
-from battery_mfg.plant import lfp_precursor_purchase, nfpp_annual_purchase, nfpp_precursor_purchase
+from battery_mfg.plant import (
+    graphite_precursor_purchase,
+    lfp_cell_material_purchase,
+    lfp_precursor_purchase,
+    nfpp_annual_purchase,
+    nfpp_cell_material_purchase,
+    nfpp_precursor_purchase,
+)
 from battery_mfg.powder import hard_carbon_window_accepted, nfpp_window_accepted
 
 
@@ -135,7 +142,18 @@ class NfppPlanningTests(unittest.TestCase):
         self.assertGreater(rows["FeSO4"]["net_tonnes"], 0.0)
         lfp_rows = {row["material"]: row for row in lfp_precursor_purchase(10.0)}
         self.assertGreater(lfp_rows["Li2CO3"]["net_tonnes"], 0.0)
-        self.assertGreater(lfp_rows["FePO4"]["net_tonnes"], lfp_rows["Li2CO3"]["net_tonnes"])
+        self.assertGreater(lfp_rows["FeSO4"]["net_tonnes"], lfp_rows["FePO4"]["net_tonnes"])
+        self.assertGreater(lfp_rows["NaOH"]["net_tonnes"], 0.0)
+        self.assertAlmostEqual(lfp_rows["FeSO4"]["net_tonnes"] / lfp_rows["FePO4"]["net_tonnes"], 1.00 / 0.91)
+        coke = graphite_precursor_purchase(10.0)[0]
+        self.assertGreater(coke["net_tonnes"], 9000.0)
+        lfp_buy = {row["material"]: row for row in lfp_cell_material_purchase(10.0)}
+        self.assertGreater(lfp_buy["copper_foil"]["net_tonnes"], lfp_buy["aluminum_foil"]["net_tonnes"])
+        self.assertAlmostEqual(lfp_buy["VC"]["net_tonnes"], lfp_buy["electrolyte"]["net_tonnes"] * 0.02)
+        self.assertNotIn("tab", lfp_buy)
+        nfpp_buy = {row["material"]: row for row in nfpp_cell_material_purchase(10.0)}
+        self.assertGreater(nfpp_buy["modeled_housing"]["net_tonnes"], 0.0)
+        self.assertNotIn("copper_foil", nfpp_buy)
 
 
 if __name__ == "__main__":

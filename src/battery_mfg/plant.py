@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from battery_mfg.balance import DESIGNS, electrode_masses_kg_per_kwh, element_kg_per_kwh
 from battery_mfg.line import RECOAT_ACTIVE_RECOVERY, baseline_steps, rollup_totals, scrap_rollup
+from battery_mfg.nfpp import nfpp_coat_bill_kg_per_started_kwh, nfpp_modeled_cell_bill_kg_per_kwh
+from battery_mfg.recipe import cell_bill_kg_per_started_kwh
 
 CATHODE_ELEMENTS = ("Li", "Fe", "P")
 NFPP_CATHODE_ELEMENTS = ("Na", "Fe", "P")
@@ -71,18 +73,23 @@ def nfpp_annual_purchase(started_gwh: float = 10.0) -> list[dict[str, float | st
     return rows
 
 
-# Voß et al., EES 2025, SI Tables S31, S32, and S27. Masses are kilograms
-# of precursor per kilogram of carbon-coated powder, modeled
-# stoichiometrically. Pitch hard-carbon yield is 65% from the same SI.
+# Voß et al., EES 2025, SI Tables S31, S32, S27, S5, and S7.
+# LFP-C and NFPP-C factors are kilograms of precursor per kilogram of
+# carbon-coated powder. Table S32 lists FePO4 inputs against 0.91 kg of
+# FePO4 output, so those inputs are divided by 0.91. Pitch hard-carbon
+# yield is 65%. Synthetic graphite uses 1.179 kg green coke per kg
+# graphite. The SI omitted the pitch coat, so no pitch-coat mass is added.
 LFP_PRECURSOR_PER_KG = {
     "FePO4": 0.91,
     "Li2CO3": 0.22,
     "glucose_lfp": 0.13,
 }
+FEPO4_OUTPUT_KG = 0.91
 FEPO4_PRECURSOR_PER_KG = {
-    "FeSO4": 1.00,
-    "H3PO4_fepo4": 0.65,
-    "H2O2": 0.11,
+    "FeSO4": 1.00 / FEPO4_OUTPUT_KG,
+    "H3PO4_fepo4": 0.65 / FEPO4_OUTPUT_KG,
+    "H2O2": 0.11 / FEPO4_OUTPUT_KG,
+    "NaOH": 0.27 / FEPO4_OUTPUT_KG,
 }
 NFPP_PRECURSOR_PER_KG = {
     "FePO4": 0.690,
@@ -91,6 +98,7 @@ NFPP_PRECURSOR_PER_KG = {
     "glucose_nfpp": 0.125,
 }
 PITCH_HC_YIELD = 0.65
+GREEN_COKE_PER_KG_GRAPHITE = 1.179
 
 
 def _net_powder_kg(started_gwh: float, design_key: str) -> tuple[float, float, float]:
@@ -134,6 +142,70 @@ def nfpp_precursor_purchase(started_gwh: float = 10.0) -> list[dict[str, float |
     for name, factor in FEPO4_PRECURSOR_PER_KG.items():
         rows.append(_row(name, fepo4_kg * factor, 0.0, good_kwh))
     return rows
+
+
+def graphite_precursor_purchase(started_gwh: float = 10.0) -> list[dict[str, float | str]]:
+    """Green-coke buy for synthetic graphite, net of recoat. Pitch coat is not in the EES factor."""
+    if started_gwh <= 0:
+        raise ValueError("started_gwh must be positive")
+    _net_cathode, net_anode, good_kwh = _net_powder_kg(started_gwh, "lfp")
+    return [_row("green_coke", net_anode * GREEN_COKE_PER_KG_GRAPHITE, 0.0, good_kwh)]
+
+
+def lfp_cell_material_purchase(started_gwh: float = 10.0) -> list[dict[str, float | str]]:
+    """Planning cell-material buy for a 10 GWh LFP start.
+
+    Cathode and anode powders are net of the 80% recoat credit. Binders,
+    foils, separator, electrolyte, and the geometric can shell are bought
+    for every started kilowatt-hour. Tab and wrap masses stay off the buy.
+    """
+    if started_gwh <= 0:
+        raise ValueError("started_gwh must be positive")
+    started_kwh = started_gwh * 1_000_000.0
+    bill = cell_bill_kg_per_started_kwh()
+    net_cathode, net_anode, good_kwh = _net_powder_kg(started_gwh, "lfp")
+    rows = [
+        _row("LFP", net_cathode, 0.0, good_kwh),
+        _row("graphite", net_anode, 0.0, good_kwh),
+        _row("carbon_black", started_kwh * bill["cathode_carbon_black_kg"], 0.0, good_kwh),
+        _row("PVDF", started_kwh * bill["pvdf_kg"], 0.0, good_kwh),
+        _row("CMC", started_kwh * bill["cmc_kg"], 0.0, good_kwh),
+        _row("SBR", started_kwh * bill["sbr_kg"], 0.0, good_kwh),
+        _row("aluminum_foil", started_kwh * bill["aluminum_foil_kg"], 0.0, good_kwh),
+        _row("copper_foil", started_kwh * bill["copper_foil_kg"], 0.0, good_kwh),
+        _row("separator", started_kwh * bill["separator_kg"], 0.0, good_kwh),
+        _row("electrolyte", started_kwh * bill["electrolyte_kg"], 0.0, good_kwh),
+        _row("VC", started_kwh * bill["electrolyte_kg"] * 0.02, 0.0, good_kwh),
+        _row("can_shell", started_kwh * bill["can_shell_kg"], 0.0, good_kwh),
+    ]
+    return rows
+
+
+def nfpp_cell_material_purchase(started_gwh: float = 10.0) -> list[dict[str, float | str]]:
+    """Planning coat buy plus the EES modeled inactive masses for NFPP.
+
+    Coat powders are net of recoat. Modeled foil, separator, electrolyte,
+    and housing stay on the EES bill and are not mixed into the LFP buy.
+    """
+    if started_gwh <= 0:
+        raise ValueError("started_gwh must be positive")
+    started_kwh = started_gwh * 1_000_000.0
+    coat = nfpp_coat_bill_kg_per_started_kwh()
+    modeled = nfpp_modeled_cell_bill_kg_per_kwh()
+    net_cathode, net_anode, good_kwh = _net_powder_kg(started_gwh, "nfpp")
+    return [
+        _row("NFPP", net_cathode, 0.0, good_kwh),
+        _row("hard_carbon", net_anode, 0.0, good_kwh),
+        _row("carbon_black", started_kwh * coat["cathode_carbon_black_kg"], 0.0, good_kwh),
+        _row("CNT", started_kwh * coat["cnt_kg"], 0.0, good_kwh),
+        _row("PVDF", started_kwh * coat["pvdf_kg"], 0.0, good_kwh),
+        _row("CMC", started_kwh * coat["cmc_kg"], 0.0, good_kwh),
+        _row("SBR", started_kwh * coat["sbr_kg"], 0.0, good_kwh),
+        _row("modeled_aluminum_foil", started_kwh * (modeled["cathode_aluminum_foil_kg"] + modeled["anode_aluminum_foil_kg"]), 0.0, good_kwh),
+        _row("modeled_separator", started_kwh * modeled["separator_kg"], 0.0, good_kwh),
+        _row("modeled_electrolyte", started_kwh * modeled["electrolyte_kg"], 0.0, good_kwh),
+        _row("modeled_housing", started_kwh * modeled["housing_kg"], 0.0, good_kwh),
+    ]
 
 
 def _row(name: str, gross_kg: float, recovered_kg: float, good_kwh: float) -> dict[str, float | str]:

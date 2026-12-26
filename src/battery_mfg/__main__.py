@@ -11,8 +11,11 @@ from battery_mfg.line import baseline_steps, rollup_totals, scale_to_yield, scra
 from battery_mfg.motors import MOTORS, recommend_motor
 from battery_mfg.plant import (
     annual_purchase,
+    graphite_precursor_purchase,
+    lfp_cell_material_purchase,
     lfp_precursor_purchase,
     nfpp_annual_purchase,
+    nfpp_cell_material_purchase,
     nfpp_precursor_purchase,
 )
 from battery_mfg.process import (
@@ -603,6 +606,36 @@ def main() -> None:
     print(f"Wrote {OUT / 'hard_carbon_window.csv'}")
     print(f"Wrote {OUT / 'lfp_precursor_buy.csv'}")
     print(f"Wrote {OUT / 'nfpp_precursor_buy.csv'}")
+    graphite_precursors = graphite_precursor_purchase(NAMEPLATE_GWH)
+    lfp_materials = lfp_cell_material_purchase(NAMEPLATE_GWH)
+    nfpp_materials = nfpp_cell_material_purchase(NAMEPLATE_GWH)
+    _write_csv(
+        OUT / "graphite_precursor_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        graphite_precursors,
+    )
+    _write_csv(
+        OUT / "lfp_cell_material_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        lfp_materials,
+    )
+    _write_csv(
+        OUT / "nfpp_cell_material_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        nfpp_materials,
+    )
+    print("Graphite precursor buy, net of recoat")
+    for row in graphite_precursors:
+        print(f"  {row['material']:<14} net {row['net_tonnes']:8.1f} t")
+    print("LFP cell-material buy")
+    for row in lfp_materials:
+        print(f"  {row['material']:<22} net {row['net_tonnes']:8.1f} t")
+    print("NFPP cell-material buy")
+    for row in nfpp_materials:
+        print(f"  {row['material']:<22} net {row['net_tonnes']:8.1f} t")
+    print(f"Wrote {OUT / 'graphite_precursor_buy.csv'}")
+    print(f"Wrote {OUT / 'lfp_cell_material_buy.csv'}")
+    print(f"Wrote {OUT / 'nfpp_cell_material_buy.csv'}")
 
 
 if __name__ == "__main__":

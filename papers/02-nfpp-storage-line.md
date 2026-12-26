@@ -71,13 +71,15 @@ Hard-carbon capacity stays the CellEst floor of 325 mAh/g, at or below $5.2/kg. 
 
 ## 7. Feedstock path
 
-Eighteen steps make the NFPP cell-line materials. Iron phosphate reuses the LFP precipitation, filtration, and spray dry. NFPP slurry is sand-milled from FePO4, Na2CO3, H3PO4, glucose, and water, then spray-dried and calcined. Hard carbon starts from pitch: pre-oxidation, then carbonization, then milling. Aluminum foil, separator, and cans reuse the LFP plants. Copper foil is not on this line. NaPF6 is bought.
+Eighteen steps make the NFPP cell-line materials. Iron phosphate reuses the LFP precipitation, filtration, and spray dry. NFPP slurry is sand-milled from FePO4, Na2CO3, H3PO4, glucose, and water, then spray-dried and calcined. The sand mill is the mixer on that path. The `nfpp_mixer` STEP assembly is an unused alternative and is not on the path. Hard carbon starts from pitch: pre-oxidation, then carbonization, then milling. Aluminum foil, separator, and cans reuse the LFP plants. Copper foil is not on this line. NaPF6 is bought.
 
 Spray-dry examples sit at inlet 180 °C or 250 °C, with outlet about 80 °C. NFPP calcination sits in 500–700 °C. The lot sweep starts at 550 °C. Pitch pre-oxidation is 100–300 °C. Hard-carbon carbonization is 1000–1500 °C. None of these setpoints is locked.
 
 On a 10 GWh start at the same 90% planning yield and 80% recoat credit, the NFPP buy is 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. Lithium, nickel, cobalt, and rare earths are 0 t.
 
-The same net powders, scaled by the EES 2025 stoichiometric factors with no processing losses, buy 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, and 3,274 t glucose for the cathode, plus 18,074 t FeSO4, 11,748 t H3PO4, and 1,988 t H2O2 to make the FePO4. Pitch hard carbon uses a 65% yield, so the net hard-carbon mass buys 17,459 t pitch. Those figures are planning precursor masses.
+The same net powders, scaled by the EES 2025 stoichiometric factors with no processing losses, buy 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, and 3,274 t glucose for the cathode, plus 19,862 t FeSO4, 12,910 t H3PO4, 2,185 t H2O2, and 5,363 t NaOH to make the FePO4. Table S32 lists those FePO4 inputs against 0.91 kg of FePO4 output. Pitch hard carbon uses a 65% yield, so the net hard-carbon mass buys 17,459 t pitch. Those figures are planning precursor masses.
+
+The 10 GWh NFPP coat buy, with powders net of recoat, is 26,195 t NFPP, 11,348 t hard carbon, 278 t carbon black, 28 t CNT, 528 t PVDF, 246 t CMC, and 369 t SBR. The EES modeled inactive buy, kept separate from the ChemSusChem coat, is 3,786 t aluminum foil, 1,885 t separator, 18,353 t electrolyte, and 14,007 t housing.
 
 ## 8. What the second line still has to measure
 

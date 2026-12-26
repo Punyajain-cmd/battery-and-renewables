@@ -38,7 +38,7 @@ class RawDesignTests(unittest.TestCase):
 
     def test_measured_gates_stay_open(self):
         self.assertEqual(len(OPEN), 8)
-        self.assertEqual(len(CLOSED), 20)
+        self.assertEqual(len(CLOSED), 21)
         self.assertTrue(all(gate.status == "open" for gate in OPEN))
 
     def test_step_files_are_closed_assemblies(self):

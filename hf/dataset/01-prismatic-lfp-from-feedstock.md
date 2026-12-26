@@ -45,7 +45,9 @@ The can shell uses the Yang and Wang blade-cell outer size of 118 × 905 × 13.5
 
 On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh. After an 80% recoat credit, the buy is 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon. Nickel, cobalt, and rare earths are 0 t. The 90% split is a planning model fitted to public yield statements. Counted cells replace it.
 
-The same net cathode powder, scaled by the EES 2025 stoichiometric factors with no processing losses, buys 18,434 t FePO4, 4,457 t Li2CO3, and 2,633 t glucose. Making that FePO4 buys 18,434 t FeSO4, 11,982 t H3PO4, and 2,028 t H2O2. Those figures are planning precursor masses. They are not a weighed plant inventory.
+The same net cathode powder, scaled by the EES 2025 stoichiometric factors with no processing losses, buys 18,434 t FePO4, 4,457 t Li2CO3, and 2,633 t glucose. Making that FePO4 buys 20,257 t FeSO4, 13,167 t H3PO4, 2,228 t H2O2, and 5,469 t NaOH. Table S32 lists those inputs against 0.91 kg of FePO4 output, so the buy scales them by 1/0.91. Synthetic graphite buys 10,946 t green coke, from the EES factor of 1.179 kg green coke per kg graphite. The SI omitted the pitch coat, so no pitch-coat mass is added. Those figures are planning precursor masses. They are not a weighed plant inventory.
+
+The 10 GWh LFP cell-material buy, with powders net of recoat, is 20,257 t LFP, 9,285 t graphite, 665 t carbon black, 665 t PVDF, 97 t CMC, 97 t SBR, 1,828 t aluminum foil, 3,811 t copper foil, 585 t separator, 4,063 t electrolyte, and 3,007 t geometric can shell. VC is 81 t, which is 2 wt% of that electrolyte mass. Tab and wrap stay off the buy.
 
 ## 4. Heat treatments
 
@@ -64,7 +66,7 @@ The LFP powder must pass the receiving window, including 154 mAh/g, at or below 
 - Warwick LFP formulation study, Batteries 2023, for the 94 wt% cathode floor.
 - Yang and Wang blade LFP cell design table for foil thickness, areal capacity, sheet size, outer size, and modeled cell weight.
 - BYD Blade 0.3 mm aluminum case, cited from patents in Cell Reports Physical Science, 2026; 0.3 mm side wall on a 135 Ah Blade teardown, Cell Reports Physical Science, 2025.
-- Voß et al., Energy & Environmental Science, 2025, doi:10.1039/d5ee00415b, SI Tables S31 and S32, stoichiometric LFP and FePO4 precursor factors.
+- Voß et al., Energy & Environmental Science, 2025, doi:10.1039/d5ee00415b, SI Tables S5, S31, and S32, green-coke, LFP, and FePO4 precursor factors.
 - FBICRC formation and dry-room tables, 2021.
 - Solvionic E061 water limit.
 - HKUST Li & Fung supply-chain report, December 2025, for rare-earth oxide per 100 kW of permanent-magnet motor.

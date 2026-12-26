@@ -46,7 +46,8 @@ CLOSED = (
     Gate("NFPP cell line", "closed", "21 processes on the same 14 machine designs. Both electrodes use aluminum foil and aluminum tabs. Fill hold −40 °C."),
     Gate("NFPP receiving window", "closed", "CellEst capacity floor 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window. A Gelon 95 mAh/g lot still fails."),
     Gate("hard carbon receiving window", "closed", "CellEst capacity floor 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window. A typical 324.6 mAh/g lot still fails."),
-    Gate("precursor buy", "closed", "EES 2025 stoichiometric precursor masses for LFP, FePO4, NFPP, and pitch hard carbon, net of recoat."),
+    Gate("precursor buy", "closed", "EES 2025 stoichiometric precursor masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat. FePO4 inputs are scaled from the 0.91 kg Table S32 output."),
+    Gate("cell material buy", "closed", "10 GWh planning buy of coats, foils, separator, electrolyte, and cans. LFP inactive masses come from the planning bill. NFPP foil, separator, electrolyte, and housing stay on the EES modeled bill. Tab and wrap stay off."),
 )
 
 OPEN = (
