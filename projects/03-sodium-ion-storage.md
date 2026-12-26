@@ -18,7 +18,13 @@ The first factory line is prismatic LFP. NFPP is the second line for storage, $1
 
 ## Planning recipe
 
-`src/battery_mfg/nfpp.py` holds the planning coat from a published 1.03 Ah NFPP | hard-carbon pouch cell: cathode 97/1/0.1/1.9 NFPP, carbon black, CNT, PVDF; anode 95/2/3 hard carbon, CMC, SBR; both coats on aluminum foil; 1 M NaPF6 in EC/EMC 3:7 by weight plus 1 wt% FEC; dry-room hold −40 °C. Per started kWh the planning coat is 2.777 kg cathode and 1.229 kg anode. Foil, separator, and electrolyte masses stay off that bill. Read `outputs/nfpp_planning_recipe.csv`.
+`src/battery_mfg/nfpp.py` holds the planning coat from a published 1.03 Ah NFPP | hard-carbon pouch cell: cathode 97/1/0.1/1.9 NFPP, carbon black, CNT, PVDF; anode 95/2/3 hard carbon, CMC, SBR; both coats on aluminum foil; 1 M NaPF6 in EC/EMC 3:7 by weight plus 1 wt% FEC; dry-room hold −40 °C. Per started kWh the planning coat is 2.777 kg cathode and 1.229 kg anode.
+
+The same module holds the EES 2025 modeled prismatic cell bill: housing 1.401 kg, electrolyte 1.835 kg, and separator 0.188 kg per modeled kWh, from Table 3 masses divided by 235.6 Wh. That modeled cell uses a different coat from the ChemSusChem planning coat. Read `outputs/nfpp_planning_recipe.csv`.
+
+## Feedstock path
+
+`src/battery_mfg/nfpp_raw.py` is the 18-step path from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought. Heat steps are unlocked. A 10 GWh start on the planning yield buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. Read `outputs/nfpp_raw_to_cell.csv` and `outputs/nfpp_plant_buy.csv`.
 
 ## Still measured on the first lot
 

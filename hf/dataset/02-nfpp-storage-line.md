@@ -1,15 +1,17 @@
 # NFPP and hard carbon as the lithium-free storage line
 
 Punya Malaiya Jain  
-Design note, 25 December 2026
+Design note, 26 December 2026
 
 ## Abstract
 
-NFPP, Na4Fe3(PO4)2(P2O7), with a hard-carbon anode is the second cell line. It drops lithium, nickel, cobalt, and graphite. CellEst 3.0 prices a prismatic NFPP cell at $57.3/kWh, $1.2/kWh above prismatic LFP in the same China gigafactory case. This note adds a planning coat recipe, collector choice, electrolyte, fill hold, and coat bill from a published NFPP pouch cell. Cold capacity and cycle life stay unmeasured on this line.
+NFPP, Na4Fe3(PO4)2(P2O7), with a hard-carbon anode is the second cell line. It drops lithium, nickel, cobalt, and graphite. CellEst 3.0 prices a prismatic NFPP cell at $57.3/kWh, $1.2/kWh above prismatic LFP in the same China gigafactory case. This note adds a planning coat from a published NFPP pouch cell, a modeled prismatic cell bill, and the feedstock path that makes NFPP and hard carbon. Cold capacity and cycle life stay unmeasured on this line.
 
 ## 1. Electrode balance
 
 CellEst Table 1 gives NFPP 128 mAh/g at 3.1 V and $4.13/kg, and hard carbon 325 mAh/g at 0.2 V and $5.2/kg. Cell voltage is 2.90 V. At N/P = 1.10 the started cathode is 2.694 kg/kWh and the started anode is 1.167 kg/kWh. Sodium, iron, phosphorus, and anode carbon are 0.397, 0.724, 0.535, and 1.167 kg/kWh. Lithium, nickel, cobalt, and rare earths are zero. Active-material cost is $17.20 per started kWh. That powder figure is not a cell quote. CellEst already found that lower cell energy raises production cost per kWh enough to put NFPP about level with LFP once housing, separator, and electrolyte are counted.
+
+The EES 2025 modeled cell uses NFPP at 127.8 mAh/g and 3.2 V. The electrode balance here stays on the CellEst figures.
 
 ## 2. Planning recipe
 
@@ -40,16 +42,39 @@ Per started kWh:
 | SBR | 0.037 |
 | Anode coat | 1.229 |
 
-Foil, separator, electrolyte, can, tab, and wrap masses stay off this bill. No NFPP cell geometry is attached to the design, so those masses cannot be calculated from sheet area the way the LFP bill calculates foil area.
+## 4. Modeled prismatic cell bill
 
-## 4. What the second line still has to measure
+Voß et al., Energy & Environmental Science, 2025, doi:10.1039/d5ee00415b, Table 3, modeled a prismatic NFPP | hard-carbon cell of 235.6 Wh and 1870.4 g, 126.0 Wh/kg. The housing is 300 × 100 × 30 mm and 330 g. Dividing those published gram masses by 0.2356 kWh gives:
+
+| Material | kg per modeled kWh |
+| --- | --- |
+| NFPP | 2.694 |
+| Cathode aluminum foil | 0.181 |
+| Hard carbon | 1.277 |
+| Anode aluminum foil | 0.198 |
+| Separator | 0.188 |
+| Electrolyte | 1.835 |
+| Housing | 1.401 |
+| Modeled cell | 7.939 |
+
+That modeled cell uses a 96/2/2 cathode and a hard-carbon anode that includes carbon black. Those fractions stay on the modeled bill. They do not replace the ChemSusChem planning coat. The masses are from a modeled cell, not from a cell made on this line. The EES LFP housing of the same 330 g is a different cell and is not mixed into the LFP blade bill.
+
+## 5. Feedstock path
+
+Eighteen steps make the NFPP cell-line materials. Iron phosphate reuses the LFP precipitation, filtration, and spray dry. NFPP slurry is sand-milled from FePO4, Na2CO3, H3PO4, glucose, and water, then spray-dried and calcined. Hard carbon starts from pitch: pre-oxidation, then carbonization, then milling. Aluminum foil, separator, and cans reuse the LFP plants. Copper foil is not on this line. NaPF6 is bought.
+
+Spray-dry examples sit at inlet 180 °C or 250 °C, with outlet about 80 °C. NFPP calcination sits in 500–700 °C. The lot sweep starts at 550 °C. Pitch pre-oxidation is 100–300 °C. Hard-carbon carbonization is 1000–1500 °C. None of these setpoints is locked.
+
+On a 10 GWh start at the same 90% planning yield and 80% recoat credit, the NFPP buy is 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. Lithium, nickel, cobalt, and rare earths are 0 t.
+
+## 6. What the second line still has to measure
 
 An NFPP lot must reach 128 mAh/g at or below $4.13/kg. A hard-carbon lot must reach 325 mAh/g at or below $5.2/kg. Cold capacity and cycle life are measured on the first NFPP lot. The comparison point for the cold test is the IEA February 2026 statement that recent sodium-ion cells can retain about 90% of nominal capacity at −40 °C. That statement is not a plant number.
-
-An on-site NFPP powder route is not closed. The second line starts from powder that passes the capacity and price gate above.
 
 ## Sources
 
 - CellEst 3.0 Table 1 and Fig. 3.
 - ChemSusChem, 2025, doi:10.1002/cssc.202500389, electrode recipe, electrolyte, dry-room dew point, and conventional formation start.
+- Voß et al., Energy & Environmental Science, 2025, doi:10.1039/d5ee00415b, Table 3 and SI, modeled prismatic NFPP bill, NFPP synthesis path, and pitch hard-carbon path.
+- Patent CN118083938A spray-dry and 550 °C calcination example, used only as a published route, not a locked setpoint.
 - IEA sodium-ion note, February 2026, used only as the cold-test comparison point.

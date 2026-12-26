@@ -42,7 +42,7 @@ class RawDesignTests(unittest.TestCase):
 
     def test_step_files_are_closed_assemblies(self):
         files = sorted(STEP.glob("*.step"))
-        self.assertGreaterEqual(len(files), 36)
+        self.assertGreaterEqual(len(files), 41)
         for path in files:
             text = path.read_text(encoding="utf-8", errors="ignore")
             self.assertTrue(text.startswith("ISO-10303-21;"))

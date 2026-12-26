@@ -19,3 +19,18 @@ hard_carbon_kg,1.1671,kg per started kWh
 cmc_kg,0.0246,kg per started kWh
 sbr_kg,0.0369,kg per started kWh
 anode_coat_kg,1.2285,kg per started kWh
+modeled housing,300 x 100 x 30,mm
+modeled cell energy,235.6,Wh
+modeled hard_carbon_kg,1.2767,kg per modeled kWh
+modeled cmc_kg,0.0267,kg per modeled kWh
+modeled sbr_kg,0.0199,kg per modeled kWh
+modeled anode_carbon_black_kg,0.0068,kg per modeled kWh
+modeled anode_aluminum_foil_kg,0.1978,kg per modeled kWh
+modeled nfpp_kg,2.694,kg per modeled kWh
+modeled pvdf_kg,0.056,kg per modeled kWh
+modeled cathode_carbon_black_kg,0.056,kg per modeled kWh
+modeled cathode_aluminum_foil_kg,0.1808,kg per modeled kWh
+modeled electrolyte_kg,1.8353,kg per modeled kWh
+modeled separator_kg,0.1885,kg per modeled kWh
+modeled housing_kg,1.4007,kg per modeled kWh
+modeled modeled_cell_kg,7.9389,kg per modeled kWh

@@ -60,6 +60,18 @@ ELECTRODE_POROSITY = 0.27
 # Blade sheets: cathode 108 × 883 mm, anode 110 × 885 mm.
 CATHODE_SHEET_MM = (108.0, 883.0)
 ANODE_SHEET_MM = (110.0, 885.0)
+# Yang and Wang blade-cell table: outer size 118 × 905 × 13.5 mm,
+# modeled weight 3493.7 g, capacity 202 Ah.
+BLADE_CELL_MM = (118.0, 905.0, 13.5)
+BLADE_CELL_WEIGHT_G = 3493.7
+BLADE_CELL_AH = 202.0
+BLADE_CELL_V = 3.2
+# BYD Blade patents, as cited by Cell Reports Physical Science 2026,
+# enclose the cell in a 0.3 mm aluminum case. A 2025 teardown of a
+# different 135 Ah Blade cell measured the same 0.3 mm side wall.
+# This is a geometric shell from those two published figures. It is
+# not a weighed can from the 202 Ah cell.
+BLADE_CAN_WALL_MM = 0.3
 # Standard densities used only to turn foil thickness into mass.
 ALUMINUM_KG_M3 = 2700.0
 COPPER_KG_M3 = 8960.0
@@ -117,11 +129,29 @@ def anode_foil_m2_per_started_kwh() -> float:
     return cathode_foil_m2_per_started_kwh() * (anode_area / cathode_area)
 
 
-def cell_bill_kg_per_started_kwh() -> dict[str, float]:
-    """Coat, foil, separator, and electrolyte masses per started kWh.
+def blade_cell_kwh() -> float:
+    return BLADE_CELL_AH * BLADE_CELL_V / 1000.0
 
-    Can, tab, and wrap masses are left out. No published mass for those
-    parts is attached to this cell design.
+
+def blade_can_shell_kg() -> float:
+    """Aluminum shell mass from the published outer size and 0.3 mm wall.
+
+    The shell treats the lid and the walls as the same thickness. Tabs,
+    terminals, and the wrap are not in this mass.
+    """
+    width, length, thickness = BLADE_CELL_MM
+    wall = BLADE_CAN_WALL_MM
+    outer_m3 = width * length * thickness * 1e-9
+    inner_m3 = (width - 2.0 * wall) * (length - 2.0 * wall) * (thickness - 2.0 * wall) * 1e-9
+    return (outer_m3 - inner_m3) * ALUMINUM_KG_M3
+
+
+def cell_bill_kg_per_started_kwh() -> dict[str, float]:
+    """Coat, foil, separator, electrolyte, and geometric can masses.
+
+    Tab and wrap masses stay off the bill. No published mass for those
+    parts is attached to this cell design. The can mass is a geometric
+    shell, not a weighed can.
     """
     cathode_active, anode_active = electrode_masses_kg_per_kwh(DESIGNS["lfp"])
     cathode_coat = _coat_kg(cathode_active, 94.0)
@@ -141,4 +171,6 @@ def cell_bill_kg_per_started_kwh() -> dict[str, float]:
         "copper_foil_kg": anode_m2 * (CU_FOIL_UM * 1e-6) * COPPER_KG_M3,
         "separator_kg": anode_m2 * SEPARATOR_KG_M2,
         "electrolyte_kg": started_ah_per_kwh() * ELECTROLYTE_G_PER_AH / 1000.0,
+        "can_shell_kg": blade_can_shell_kg() / blade_cell_kwh(),
+        "modeled_cell_kg": (BLADE_CELL_WEIGHT_G / 1000.0) / blade_cell_kwh(),
     }

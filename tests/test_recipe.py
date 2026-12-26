@@ -44,6 +44,8 @@ class RecipeTests(unittest.TestCase):
         self.assertGreater(bill["copper_foil_kg"], bill["aluminum_foil_kg"])
         self.assertGreater(bill["separator_kg"], 0.0)
         self.assertAlmostEqual(bill["electrolyte_kg"], (1000.0 / 3.2) * 1.3 / 1000.0)
+        self.assertGreater(bill["can_shell_kg"], 0.0)
+        self.assertLess(bill["can_shell_kg"], bill["modeled_cell_kg"])
 
 
 if __name__ == "__main__":

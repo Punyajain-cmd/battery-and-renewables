@@ -9,7 +9,7 @@ from battery_mfg.balance import DESIGNS, all_rows, ree_oxide_tonnes_for_pm_motor
 from battery_mfg.cellest import CASES, FORMATS, first_line
 from battery_mfg.line import baseline_steps, rollup_totals, scale_to_yield, scrap_rollup
 from battery_mfg.motors import MOTORS, recommend_motor
-from battery_mfg.plant import annual_purchase
+from battery_mfg.plant import annual_purchase, nfpp_annual_purchase
 from battery_mfg.process import (
     COMPONENTS,
     MACHINES,
@@ -23,6 +23,8 @@ from battery_mfg.heat import HEAT_STEPS
 from battery_mfg.powder import GRAPHITE_LIMITS, LFP_LIMITS
 from battery_mfg.raw import RAW_STEPS
 from battery_mfg.nfpp import (
+    EES_HOUSING_MM,
+    EES_NFPP_WH,
     NFPP_ANODE_DRY,
     NFPP_CATHODE_DRY,
     NFPP_COLLECTOR,
@@ -30,7 +32,9 @@ from battery_mfg.nfpp import (
     NFPP_FILL_DEW_POINT_C,
     NFPP_FORMATION_START,
     nfpp_coat_bill_kg_per_started_kwh,
+    nfpp_modeled_cell_bill_kg_per_kwh,
 )
+from battery_mfg.nfpp_raw import NFPP_HEAT_STEPS, NFPP_RAW_STEPS
 from battery_mfg.recipe import (
     ANODE_DRY,
     CATHODE_DRY,
@@ -416,10 +420,12 @@ def main() -> None:
         f"Al foil {bill['aluminum_foil_kg']:.3f} kg, "
         f"Cu foil {bill['copper_foil_kg']:.3f} kg, "
         f"separator {bill['separator_kg']:.3f} kg, "
-        f"electrolyte {bill['electrolyte_kg']:.3f} kg"
+        f"electrolyte {bill['electrolyte_kg']:.3f} kg, "
+        f"can shell {bill['can_shell_kg']:.3f} kg"
     )
     print(f"Wrote {OUT / 'lfp_planning_recipe.csv'}")
     nfpp_bill = nfpp_coat_bill_kg_per_started_kwh()
+    nfpp_modeled = nfpp_modeled_cell_bill_kg_per_kwh()
     _write_csv(
         OUT / "nfpp_planning_recipe.csv",
         ["item", "value", "unit"],
@@ -431,6 +437,9 @@ def main() -> None:
             {"item": "fill dew point", "value": NFPP_FILL_DEW_POINT_C, "unit": "°C"},
             {"item": "formation start", "value": NFPP_FORMATION_START, "unit": ""},
             *[{"item": name, "value": round(mass, 4), "unit": "kg per started kWh"} for name, mass in nfpp_bill.items()],
+            {"item": "modeled housing", "value": f"{EES_HOUSING_MM[0]:.0f} x {EES_HOUSING_MM[1]:.0f} x {EES_HOUSING_MM[2]:.0f}", "unit": "mm"},
+            {"item": "modeled cell energy", "value": EES_NFPP_WH, "unit": "Wh"},
+            *[{"item": f"modeled {name}", "value": round(mass, 4), "unit": "kg per modeled kWh"} for name, mass in nfpp_modeled.items()],
         ],
     )
     print(
@@ -438,7 +447,59 @@ def main() -> None:
         f"cathode coat {nfpp_bill['cathode_coat_kg']:.3f} kg, "
         f"anode coat {nfpp_bill['anode_coat_kg']:.3f} kg"
     )
+    print(
+        "NFPP modeled prismatic cell per kWh: "
+        f"housing {nfpp_modeled['housing_kg']:.3f} kg, "
+        f"electrolyte {nfpp_modeled['electrolyte_kg']:.3f} kg, "
+        f"separator {nfpp_modeled['separator_kg']:.3f} kg"
+    )
     print(f"Wrote {OUT / 'nfpp_planning_recipe.csv'}")
+    _write_csv(
+        OUT / "nfpp_raw_to_cell.csv",
+        ["order", "name", "machine_id", "feedstock", "product"],
+        [
+            {
+                "order": step.order,
+                "name": step.name,
+                "machine_id": step.machine_id,
+                "feedstock": step.feedstock,
+                "product": step.product,
+            }
+            for step in NFPP_RAW_STEPS
+        ],
+    )
+    _write_csv(
+        OUT / "nfpp_heat_treatments.csv",
+        ["order", "name", "temperature", "atmosphere", "purpose", "source", "locked", "machine_id"],
+        [
+            {
+                "order": step.order,
+                "name": step.name,
+                "temperature": step.temperature,
+                "atmosphere": step.atmosphere,
+                "purpose": step.purpose,
+                "source": step.source,
+                "locked": step.locked,
+                "machine_id": step.machine_id,
+            }
+            for step in NFPP_HEAT_STEPS
+        ],
+    )
+    nfpp_buy = nfpp_annual_purchase(NAMEPLATE_GWH)
+    _write_csv(
+        OUT / "nfpp_plant_buy.csv",
+        ["material", "gross_tonnes", "recovered_tonnes", "net_tonnes", "net_kg_per_good_kwh"],
+        nfpp_buy,
+    )
+    print(f"NFPP buy for {NAMEPLATE_GWH:.0f} GWh started, net of recoat credit")
+    for row in nfpp_buy:
+        print(
+            f"  {row['material']:<14} net {row['net_tonnes']:8.1f} t"
+            f"  ({row['net_kg_per_good_kwh']:.3f} kg/good kWh)"
+        )
+    print(f"Wrote {OUT / 'nfpp_raw_to_cell.csv'}")
+    print(f"Wrote {OUT / 'nfpp_heat_treatments.csv'}")
+    print(f"Wrote {OUT / 'nfpp_plant_buy.csv'}")
 
 
 if __name__ == "__main__":

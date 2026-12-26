@@ -32,15 +32,17 @@ CLOSED = (
     Gate("motor", "closed", "Externally excited if the rotor can be cooled, otherwise induction."),
     Gate("cell line", "closed", "21 processes, 16 cell materials, 14 machine designs."),
     Gate("feedstock path", "closed", "23 steps from traded feedstocks to the materials the cell line receives."),
-    Gate("machine models", "closed", "One editable STEP assembly for each machine design."),
+    Gate("NFPP feedstock path", "closed", "18 steps from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought."),
+    Gate("machine models", "closed", "One editable STEP assembly for each machine design, including the NFPP and hard-carbon machines."),
     Gate("coat recipes", "closed", "Cathode 94/3/3 LFP, carbon black, PVDF. Anode 98/1/1 graphite, CMC, SBR."),
     Gate("electrolyte recipe", "closed", "1 M LiPF6 in EC/EMC 3:7 by weight, plus 2 wt% VC."),
     Gate("fill dew-point hold", "closed", "Design hold −50 °C, the warm end of the published extra-dry fill band."),
     Gate("formation start", "closed", "The published industrial formation example is the starting protocol."),
-    Gate("cell bill", "closed", "Coat, foil, separator, and electrolyte masses per started kWh. Can mass is not on the bill."),
+    Gate("cell bill", "closed", "Coat, foil, separator, electrolyte, and a geometric 0.3 mm can shell per started kWh. Tab and wrap masses stay off the bill."),
     Gate("NFPP planning recipe", "closed", "Cathode 97/1/0.1/1.9 NFPP, carbon black, CNT, PVDF. Anode 95/2/3 hard carbon, CMC, SBR. Both coats on aluminum foil."),
     Gate("NFPP electrolyte and fill", "closed", "1 M NaPF6 in EC/EMC 3:7 by weight, plus 1 wt% FEC. Dry-room hold −40 °C."),
-    Gate("NFPP coat bill", "closed", "Coat masses per started kWh. Foil, separator, and electrolyte masses stay off until an NFPP cell geometry is attached."),
+    Gate("NFPP coat bill", "closed", "ChemSusChem coat masses per started kWh."),
+    Gate("NFPP modeled cell bill", "closed", "EES 2025 Table 3 prismatic NFPP masses, including foil, separator, electrolyte, and 330 g housing, divided by 235.6 Wh. Modeled cell, not a measured cell."),
 )
 
 OPEN = (

@@ -25,14 +25,14 @@
 </head>
 <body>
   <main>
-    <p class="note">Design note, 25 December 2026. Planning numbers are labeled. This line has not run.</p>
+    <p class="note">Design note, 26 December 2026. Planning numbers are labeled. This line has not run.</p>
     <h1>Prismatic LFP cells from traded feedstocks</h1>
     <p class="lede">The first line is prismatic LFP at $56.1/kWh, with no nickel, cobalt, or rare earths in the cell. NFPP is the lithium-free storage alternative at $57.3/kWh. The motor stays off the cell line.</p>
 
     <div class="stats">
-      <div class="stat"><strong>14</strong> design choices closed</div>
+      <div class="stat"><strong>16</strong> design choices closed</div>
       <div class="stat"><strong>8</strong> gates waiting on a measured lot</div>
-      <div class="stat"><strong>36</strong> STEP machine assemblies</div>
+      <div class="stat"><strong>41</strong> STEP machine assemblies</div>
     </div>
 
     <h2>Closed choices</h2>
@@ -44,12 +44,13 @@
         <tr><td>Motor, rotor cooling available</td><td>Externally excited synchronous, 36.7 kg, 0 kg magnet.</td></tr>
         <tr><td>Motor, no rotor cooling</td><td>Induction, 47.0 kg, 0 kg magnet.</td></tr>
         <tr><td>Cell line</td><td>21 processes, 16 cell materials, 14 machine designs.</td></tr>
-        <tr><td>Feedstock path</td><td>23 steps from traded feedstocks to the cell-line materials.</td></tr>
+        <tr><td>LFP feedstock path</td><td>23 steps from traded feedstocks to the cell-line materials.</td></tr>
+        <tr><td>NFPP feedstock path</td><td>18 steps from iron phosphate, soda ash, phosphoric acid, glucose, and pitch. NaPF6 is bought.</td></tr>
       </tbody>
     </table>
 
     <h2>LFP planning bill per started kWh</h2>
-    <p class="note">Coat, foil, separator, and electrolyte masses are planning calculations. Can, tab, and wrap masses are not on the bill.</p>
+    <p class="note">Coat, foil, separator, and electrolyte masses are planning calculations. The can mass is a geometric 0.3 mm shell on the published blade-cell outer size. Tab and wrap masses are not on the bill.</p>
     <table>
       <thead><tr><th>Material</th><th>kg per started kWh</th></tr></thead>
       <tbody>
@@ -59,16 +60,30 @@
         <tr><td>Copper foil</td><td>0.381</td></tr>
         <tr><td>Separator</td><td>0.058</td></tr>
         <tr><td>Electrolyte</td><td>0.406</td></tr>
+        <tr><td>Can shell</td><td>0.301</td></tr>
       </tbody>
     </table>
 
     <h2>NFPP planning coat per started kWh</h2>
-    <p class="note">Both coats use aluminum foil. Foil, separator, and electrolyte masses stay off this bill until an NFPP cell geometry is attached.</p>
+    <p class="note">Both coats use aluminum foil. The ChemSusChem planning coat stays the line start.</p>
     <table>
       <thead><tr><th>Material</th><th>kg per started kWh</th></tr></thead>
       <tbody>
         <tr><td>Cathode coat</td><td>2.777</td></tr>
         <tr><td>Anode coat</td><td>1.229</td></tr>
+      </tbody>
+    </table>
+
+    <h2>NFPP modeled prismatic cell per kWh</h2>
+    <p class="note">EES 2025 Table 3 masses divided by 235.6 Wh. Modeled cell, not a measured cell. The modeled coat differs from the ChemSusChem planning coat.</p>
+    <table>
+      <thead><tr><th>Material</th><th>kg per modeled kWh</th></tr></thead>
+      <tbody>
+        <tr><td>Cathode aluminum foil</td><td>0.181</td></tr>
+        <tr><td>Anode aluminum foil</td><td>0.198</td></tr>
+        <tr><td>Separator</td><td>0.188</td></tr>
+        <tr><td>Electrolyte</td><td>1.835</td></tr>
+        <tr><td>Housing</td><td>1.401</td></tr>
       </tbody>
     </table>
 
@@ -91,7 +106,7 @@
     </ul>
 
     <h2>Code and data</h2>
-    <p>The model, tests, STEP assemblies, and CSV outputs are in the project repository. A 10 GWh LFP start at the planning yield ships 9 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit.</p>
+    <p>The model, tests, STEP assemblies, and CSV outputs are in the project repository. A 10 GWh LFP start at the planning yield ships 9 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit. A 10 GWh NFPP start buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon.</p>
   </main>
 </body>
 </html>

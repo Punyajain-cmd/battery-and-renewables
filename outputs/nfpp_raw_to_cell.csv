@@ -1,0 +1,19 @@
+order,name,machine_id,feedstock,product
+1,precipitate iron phosphate,fepo4_reactor,"iron sulfate, phosphoric acid",FePO4 slurry
+2,filter and wash iron phosphate,filter_press,FePO4 slurry,washed cake
+3,dry iron phosphate,spray_dryer,washed cake,FePO4 powder
+4,sand-mill NFPP slurry,sand_mill,"FePO4, Na2CO3, H3PO4, glucose, water",NFPP slurry
+5,spray-dry NFPP precursor,spray_dryer,NFPP slurry,NFPP precursor
+6,calcine NFPP,nfpp_calciner,NFPP precursor,NFPP/C
+7,mill NFPP to powder,jet_mill,NFPP/C,cathode powder
+8,pre-oxidize pitch,hc_oxidizer,petroleum or coal-tar pitch,oxidized pitch
+9,carbonize hard carbon,hc_carbonizer,oxidized pitch,hard carbon
+10,mill hard carbon,jet_mill,hard carbon,anode powder
+11,melt aluminum,al_melt,aluminum ingot,melt
+12,cast aluminum strip,twin_roll_caster,melt,cast strip
+13,roll foil and can sheet,foil_mill,cast strip,foil and sheet
+14,anneal aluminum foil,al_anneal,foil,collector foil
+15,extrude separator precursor,separator_extruder,polyethylene,precursor film
+16,anneal and stretch separator,separator_stretch,precursor film,separator
+17,draw the can and cap,can_press,aluminum sheet,can and cap
+18,blend electrolyte,electrolyte_blender,"NaPF6, carbonates, FEC",electrolyte

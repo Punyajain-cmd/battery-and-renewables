@@ -1,0 +1,5 @@
+order,name,temperature,atmosphere,purpose,source,locked,machine_id
+1,NFPP spray dry,"inlet 180–250 °C, outlet about 80 °C",air,Dry the sand-milled slurry to a precursor powder. Published examples sit at inlet 180 °C or 250 °C.,"Lab spray-dry route, 180 °C / 80 °C; patent CN118083938A example, 250 °C / 80 °C",False,spray_dryer
+2,NFPP calcination,500–700 °C,inert,Convert the precursor to NFPP/C. A published 550 °C / 14 h example and a 500 °C / 10 h argon example sit in this band. The lot sweep starts at 550 °C.,"Patent CN118083938A, 550 °C / 14 h; lab spray-dry route, 500 °C / 10 h Ar; industrial band 550–700 °C",False,nfpp_calciner
+3,hard-carbon pre-oxidation,100–300 °C,air or oxygen,Cross-link pitch so the later carbonization stays solid-state and forms closed pores.,"Voß et al., EES 2025, SI Figure S2, pitch hard-carbon path",False,hc_oxidizer
+4,hard-carbon carbonization,1000–1500 °C,inert,Carbonize the oxidized pitch to hard carbon. The SI overview also lists 900–1600 °C.,"Voß et al., EES 2025, SI, carbonization of thermosetting or pre-oxidized precursors",False,hc_carbonizer

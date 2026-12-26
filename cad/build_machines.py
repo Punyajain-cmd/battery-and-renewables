@@ -433,6 +433,58 @@ def dust_collector() -> Assembly:
     return model
 
 
+def sand_mill() -> Assembly:
+    model = Assembly("sand_mill")
+    _frame(model, 1100, 700)
+    model.cylinder("mill_chamber", (280, 350, 180), 140, 520, axis="x")
+    model.cylinder("shaft", (240, 350, 180), 22, 600, axis="x")
+    model.box("media_charge", (300, 250, 80), (400, 200, 80))
+    model.cylinder("feed_tank", (860, 350, 80), 140, 360)
+    return model
+
+
+def nfpp_mixer() -> Assembly:
+    model = Assembly("nfpp_mixer")
+    _frame(model, 800, 700)
+    model.cylinder("bowl", (400, 350, 80), 260, 360)
+    model.cylinder("blade_shaft", (400, 350, 440), 20, 220)
+    model.box("lid", (140, 90, 400), (520, 520, 30))
+    return model
+
+
+def nfpp_calciner() -> Assembly:
+    model = Assembly("nfpp_calciner")
+    radius = LFP_CALCINER_TUBE_ID_MM / 2.0
+    _frame(model, LFP_CALCINER_LENGTH_MM + 400, 700)
+    model.cylinder("tube", (200, 350, 280), radius, LFP_CALCINER_LENGTH_MM, axis="x")
+    model.cylinder("shell", (160, 350, 280), radius + 80, LFP_CALCINER_LENGTH_MM + 80, axis="x")
+    model.box("gas_inlet", (80, 320, 250), (80, 60, 60))
+    model.box("gas_outlet", (LFP_CALCINER_LENGTH_MM + 200, 320, 250), (80, 60, 60))
+    model.box("heater_zone_1", (300, 80, 80), (500, 540, 40))
+    model.box("heater_zone_2", (900, 80, 80), (500, 540, 40))
+    model.box("heater_zone_3", (1500, 80, 80), (500, 540, 40))
+    return model
+
+
+def hc_oxidizer() -> Assembly:
+    model = Assembly("hc_oxidizer")
+    _frame(model, 1400, 800)
+    model.box("oven", (80, 80, 80), (1240, 640, 520))
+    model.box("tray", (140, 140, 160), (1100, 520, 20))
+    model.cylinder("air_inlet", (200, 400, 600), 40, 80)
+    return model
+
+
+def hc_carbonizer() -> Assembly:
+    model = Assembly("hc_carbonizer")
+    _frame(model, 2200, 800)
+    model.cylinder("kiln", (200, 400, 320), 220, 1800, axis="x")
+    model.box("feed", (40, 300, 200), (160, 200, 240))
+    model.box("discharge", (2000, 300, 80), (160, 200, 200))
+    model.box("gas_hood", (1800, 220, 520), (200, 360, 80))
+    return model
+
+
 def nmp_still() -> Assembly:
     model = Assembly("nmp_still")
     _frame(model, 1000, 700)
@@ -480,6 +532,11 @@ BUILDERS = {
     "leak_tester": leak_tester,
     "dust_collector": dust_collector,
     "nmp_still": nmp_still,
+    "sand_mill": sand_mill,
+    "nfpp_mixer": nfpp_mixer,
+    "nfpp_calciner": nfpp_calciner,
+    "hc_oxidizer": hc_oxidizer,
+    "hc_carbonizer": hc_carbonizer,
 }
 
 

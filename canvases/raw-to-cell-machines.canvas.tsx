@@ -76,7 +76,7 @@ export default function RawToCellMachines() {
       <Stack gap={8}>
         <H1>Raw feedstock to a prismatic LFP cell</H1>
         <Text tone="secondary">
-          Heat treatments, the feedstock path, and the 36 machine assemblies in cad/step. Planning basis, 23 Dec 2026. No heat setpoint is locked. Web width 300 mm is a planning choice.
+          Heat treatments, the feedstock path, and the 41 machine assemblies in cad/step. Planning basis, 26 Dec 2026. No heat setpoint is locked. Web width 300 mm is a planning choice.
         </Text>
       </Stack>
 

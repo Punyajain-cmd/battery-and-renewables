@@ -1,11 +1,11 @@
 # Prismatic LFP cells from traded feedstocks
 
 Punya Malaiya Jain  
-Design note, 25 December 2026
+Design note, 26 December 2026
 
 ## Abstract
 
-This note records a first-principles design for a prismatic lithium iron phosphate cell line that starts from traded feedstocks and uses no nickel, cobalt, or rare earths in the cell. The first line is prismatic LFP at the CellEst 3.0 China gigafactory cost of $56.1/kWh. NFPP is kept as the lithium-free storage alternative at $57.3/kWh. Motors stay off the cell line: an externally excited machine where the rotor can be cooled, otherwise induction. Planning recipes, heat starts, and the cell bill are labeled as planning. Six measurement classes on the LFP line, and the NFPP lot tests, stay open because this line has not run.
+This note records a first-principles design for a prismatic lithium iron phosphate cell line that starts from traded feedstocks and uses no nickel, cobalt, or rare earths in the cell. The first line is prismatic LFP at the CellEst 3.0 China gigafactory cost of $56.1/kWh. NFPP is kept as the lithium-free storage alternative at $57.3/kWh. Motors stay off the cell line: an externally excited machine where the rotor can be cooled, otherwise induction. Planning recipes, heat starts, and the cell bill are labeled as planning. Measurement gates stay open because this line has not run.
 
 ## 1. Why this cell
 
@@ -19,7 +19,7 @@ A 1 GWh fleet of 60 kWh packs is 16,667 vehicles. A 100 kW permanent-magnet moto
 
 Twenty-three feedstock steps turn iron sulfate, phosphoric acid, lithium carbonate, glucose, coke, pitch, aluminum, copper, polyethylene, and bought LiPF6 into the materials the cell line receives. LiPF6 salt synthesis stays off the line. Copper foil is plated on a drum. The cell line itself has 21 processes, 16 materials that stay in the cell, and 14 machine designs, 17 units before extra formation channels. Cathode and anode do not share a mixer, coater, or calender. One slitter runs both campaigns after a clean-down. The dry room runs from stack through fill. Formation, age, and grade share one channel design.
 
-Thirty-six editable STEP assemblies sit in `cad/step`. They are mechanism models for editing. They are not tolerance drawings. The calender planning design is a 300 mm web, 300 mm rolls, 340 mm face, and a 1000 N/mm design line load, which is 340 kN at the nip. Midspan deflection of a simply supported steel roll is 2.19 µm. That load is machine capability. It is not a load this electrode has been shown to need.
+Forty-one editable STEP assemblies sit in `cad/step`. They are mechanism models for editing. They are not tolerance drawings. The calender planning design is a 300 mm web, 300 mm rolls, 340 mm face, and a 1000 N/mm design line load, which is 340 kN at the nip. Midspan deflection of a simply supported steel roll is 2.19 µm. That load is machine capability. It is not a load this electrode has been shown to need.
 
 ## 3. Planning recipes and the cell bill
 
@@ -37,8 +37,11 @@ Per started kWh the planning bill is:
 | Copper foil | 0.381 |
 | Separator | 0.058 |
 | Electrolyte | 0.406 |
+| Can shell | 0.301 |
 
-Foil area treats the blade-cell 3.0 mAh/cm² as one coated face, so the foil carries 6.0 mAh/cm². Aluminum foil is 13 µm at 2700 kg/m³. Copper foil is 8 µm at 8960 kg/m³, with anode area scaled by the blade sheet sizes. Separator mass uses 0.011 kg/m² on the anode foil area. Electrolyte mass uses a planning fill of 1.3 g/Ah. Can, tab, and wrap masses are absent because no published mass is attached to this cell design.
+Foil area treats the blade-cell 3.0 mAh/cm² as one coated face, so the foil carries 6.0 mAh/cm². Aluminum foil is 13 µm at 2700 kg/m³. Copper foil is 8 µm at 8960 kg/m³, with anode area scaled by the blade sheet sizes. Separator mass uses 0.011 kg/m² on the anode foil area. Electrolyte mass uses a planning fill of 1.3 g/Ah.
+
+The can shell uses the Yang and Wang blade-cell outer size of 118 × 905 × 13.5 mm and a 0.3 mm aluminum wall. That wall is the Blade case thickness cited from BYD patents in Cell Reports Physical Science, 2026, and the side-wall thickness measured on a different 135 Ah Blade cell in 2025. The shell treats lid and walls as the same thickness. It is a geometric estimate, not a weighed can from the 202 Ah cell. The same table gives a modeled cell weight of 3493.7 g, which is 5.405 kg per started kWh at 202 Ah and 3.2 V. Tab and wrap masses stay off the bill because no published mass is attached to those parts.
 
 On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh. After an 80% recoat credit, the buy is 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon. Nickel, cobalt, and rare earths are 0 t. The 90% split is a planning model fitted to public yield statements. Counted cells replace it.
 
@@ -57,7 +60,8 @@ The LFP powder must pass the receiving window, including 154 mAh/g, at or below 
 - Gelon LFP-E80 and IBUvolt LFP402 datasheets for the LFP receiving window.
 - Xingyao XYSM-2 standard column for the graphite receiving window.
 - Warwick LFP formulation study, Batteries 2023, for the 94 wt% cathode floor.
-- Yang and Wang blade LFP cell design table for foil thickness, areal capacity, and sheet size.
+- Yang and Wang blade LFP cell design table for foil thickness, areal capacity, sheet size, outer size, and modeled cell weight.
+- BYD Blade 0.3 mm aluminum case, cited from patents in Cell Reports Physical Science, 2026; 0.3 mm side wall on a 135 Ah Blade teardown, Cell Reports Physical Science, 2025.
 - FBICRC formation and dry-room tables, 2021.
 - Solvionic E061 water limit.
 - HKUST Li & Fung supply-chain report, December 2025, for rare-earth oxide per 100 kW of permanent-magnet motor.
