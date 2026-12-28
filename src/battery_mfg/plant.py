@@ -75,21 +75,22 @@ def nfpp_annual_purchase(started_gwh: float = 10.0) -> list[dict[str, float | st
 
 # Voß et al., EES 2025, SI Tables S31, S32, S27, S5, and S7.
 # LFP-C and NFPP-C factors are kilograms of precursor per kilogram of
-# carbon-coated powder. Table S32 lists FePO4 inputs against 0.91 kg of
-# FePO4 output, so those inputs are divided by 0.91. Pitch hard-carbon
-# yield is 65%. Synthetic graphite uses 1.179 kg green coke per kg
-# graphite. The SI omitted the pitch coat, so no pitch-coat mass is added.
+# carbon-coated powder. Table S32 prints 0.91 kg of FePO4 output, but the
+# SI says the inputs are the stoichiometric amounts of equation S25, and
+# 1.00 kg FeSO4, 0.65 kg H3PO4, and 0.11 kg H2O2 are the amounts for 1 kg
+# FePO4. Those inputs are therefore read per kilogram of FePO4. Pitch
+# hard-carbon yield is 65%. Synthetic graphite uses 1.179 kg green coke
+# per kg graphite. The SI omitted the pitch coat, so none is added.
 LFP_PRECURSOR_PER_KG = {
     "FePO4": 0.91,
     "Li2CO3": 0.22,
     "glucose_lfp": 0.13,
 }
-FEPO4_OUTPUT_KG = 0.91
 FEPO4_PRECURSOR_PER_KG = {
-    "FeSO4": 1.00 / FEPO4_OUTPUT_KG,
-    "H3PO4_fepo4": 0.65 / FEPO4_OUTPUT_KG,
-    "H2O2": 0.11 / FEPO4_OUTPUT_KG,
-    "NaOH": 0.27 / FEPO4_OUTPUT_KG,
+    "FeSO4": 1.00,
+    "H3PO4_fepo4": 0.65,
+    "H2O2": 0.11,
+    "NaOH": 0.27,
 }
 NFPP_PRECURSOR_PER_KG = {
     "FePO4": 0.690,

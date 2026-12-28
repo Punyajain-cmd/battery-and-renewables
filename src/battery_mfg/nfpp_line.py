@@ -240,7 +240,12 @@ def _nfpp_machine(machine: Machine) -> Machine:
     if machine.id not in notes:
         return machine
     must_have, leave_off = notes[machine.id]
-    return Machine(machine.id, machine.name, machine.keep, machine.copies, must_have, leave_off)
+    renamed = {
+        "lfp_kiln": ("nfpp_calciner", "NFPP calciner"),
+        "graphitization_furnace": ("hc_carbonizer", "hard-carbon carbonizer"),
+    }
+    machine_id, name = renamed.get(machine.id, (machine.id, machine.name))
+    return Machine(machine_id, name, machine.keep, machine.copies, must_have, leave_off)
 
 
 NFPP_MACHINES: tuple[Machine, ...] = tuple(_nfpp_machine(machine) for machine in MACHINES)

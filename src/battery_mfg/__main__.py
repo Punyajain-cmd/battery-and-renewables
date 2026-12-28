@@ -636,6 +636,49 @@ def main() -> None:
     print(f"Wrote {OUT / 'graphite_precursor_buy.csv'}")
     print(f"Wrote {OUT / 'lfp_cell_material_buy.csv'}")
     print(f"Wrote {OUT / 'nfpp_cell_material_buy.csv'}")
+    write_expansion()
+
+
+def _dump(name: str, rows: list[dict]) -> None:
+    _write_csv(OUT / f"{name}.csv", list(rows[0]), rows)
+    print(f"Wrote {OUT / f'{name}.csv'}")
+
+
+def write_expansion() -> None:
+    """Write the plant, system, recycling, and energy tables."""
+    from dataclasses import asdict
+
+    from battery_mfg.energy import carbon_rows, cell_energy, energy_totals, feedstock_utilities, hard_carbon_options
+    from battery_mfg.fluids import lfp_electrolyte_split, solvent_demand
+    from battery_mfg.quality import CHECKS
+    from battery_mfg.recycling import RECYCLING_STEPS, recovery_targets, scrap_inventory
+    from battery_mfg.renewables import renewable_supply
+    from battery_mfg.scenarios import scale_rows, sensitivity_rows
+    from battery_mfg.stack import stack_rows
+    from battery_mfg.systems import ASSEMBLY_PROCESSES, motor_fleet, system_rows
+    from battery_mfg.throughput import throughput
+
+    gwh = NAMEPLATE_GWH
+    lines = ("lfp", "nfpp")
+    _dump("cell_stack", stack_rows())
+    _dump("lfp_electrolyte_split", lfp_electrolyte_split(gwh))
+    _dump("solvent_demand", solvent_demand(gwh))
+    _dump("feedstock_utilities", [r for k in lines for r in feedstock_utilities(k, gwh)])
+    _dump("cell_energy", cell_energy(gwh))
+    _dump("energy_totals", [{"line": k.upper(), **energy_totals(k, gwh)} for k in lines])
+    _dump("carbon_footprint", [r for k in lines for r in carbon_rows(k, gwh)])
+    _dump("hard_carbon_options", hard_carbon_options(gwh))
+    _dump("throughput", [r for k in lines for r in throughput(k, gwh)])
+    _dump("systems", system_rows(gwh))
+    _dump("assembly_processes", [asdict(p) for p in ASSEMBLY_PROCESSES])
+    _dump("motor_fleet", motor_fleet(gwh))
+    _dump("scrap_inventory", [r for k in lines for r in scrap_inventory(k, gwh)])
+    _dump("recovery_targets", recovery_targets(gwh))
+    _dump("recycling_steps", [asdict(s) for s in RECYCLING_STEPS])
+    _dump("renewable_supply", [r for k in lines for r in renewable_supply(k, gwh)])
+    _dump("quality_plan", [asdict(c) for c in CHECKS])
+    _dump("scale_scenarios", scale_rows())
+    _dump("design_sensitivity", sensitivity_rows())
 
 
 if __name__ == "__main__":

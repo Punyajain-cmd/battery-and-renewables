@@ -1,0 +1,7 @@
+order,name,line_step,what,machine_id,in_dry_room
+1,sort cells,,Group graded cells by capacity and resistance so one string stays matched.,formation_channel,False
+2,load tray,,Set the cells into the pack tray or container rack with compression plates at the ends.,pack_loader,False
+3,weld busbars,,Laser-weld aluminum busbars across the terminals in series.,laser_welder,False
+4,fit sensing and cooling,,Attach voltage and temperature sensing and the liquid cooling plate.,pack_loader,False
+5,close enclosure,,"Fit the cover, seals, and vent path.",pack_loader,False
+6,end-of-line test,,"Check isolation, string voltage, and a short charge and discharge.",pack_tester,False

@@ -1,0 +1,8 @@
+order,name,machine_id,feedstock,product
+1,discharge rejects,discharge_station,formed reject cells,discharged cells
+2,shred,shredder,discharged cells and stack scrap,shredded cell scrap
+3,separate fractions,scrap_separator,shredded cell scrap,"black mass, copper, aluminum, and polymer"
+4,leach lithium,leach_tank,"LFP black mass, acid, and H2O2",lithium liquor and FePO4 residue
+5,filter FePO4,filter_press,leach slurry,FePO4 cake
+6,precipitate Li2CO3,fepo4_reactor,lithium liquor and Na2CO3,Li2CO3
+7,return to LFP synthesis,lfp_calciner,recovered FePO4 and Li2CO3,LFP powder for the receiving window

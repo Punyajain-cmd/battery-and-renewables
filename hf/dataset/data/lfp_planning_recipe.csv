@@ -17,8 +17,8 @@ cmc_kg,0.0097,kg per started kWh
 sbr_kg,0.0097,kg per started kWh
 anode_coat_kg,0.9743,kg per started kWh
 aluminum_foil_kg,0.1828,kg per started kWh
-copper_foil_kg,0.3811,kg per started kWh
-separator_kg,0.0585,kg per started kWh
+copper_foil_kg,0.3911,kg per started kWh
+separator_kg,0.117,kg per started kWh
 electrolyte_kg,0.4062,kg per started kWh
 can_shell_kg,0.3007,kg per started kWh
 modeled_cell_kg,5.4049,kg per started kWh

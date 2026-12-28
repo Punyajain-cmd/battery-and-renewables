@@ -13,8 +13,8 @@ formation_channel,formation channel,True,1,"One bidirectional channel: source an
 leak_tester,pressure-decay tester,True,1,A chamber and a pressure sensor around the sealed cell.,A helium mass spectrometer.
 dust_collector,dust collector,True,1,"One fan, one filter, and ducts from the mixers, calenders, slitter, and laser fume.","A second collector on the coater. Cathode oven exhaust goes to the condenser and the still, not into this filter."
 nmp_still,NMP still,True,1,"Column, reboiler, condenser, recovered-solvent tank, and residue tank. Feed is the coater condenser.","A dryer column and molecular sieves, until a moisture check on the recovered NMP fails."
-lfp_kiln,LFP kiln and jet mill,False,0,,"NFPP calcining and milling sit on the feedstock path, not on the cell floor."
-graphitization_furnace,graphitization furnace,False,0,,"Pitch carbonization sits on the feedstock path, not on the cell floor."
+nfpp_calciner,NFPP calciner,False,0,,"NFPP calcining and milling sit on the feedstock path, not on the cell floor."
+hc_carbonizer,hard-carbon carbonizer,False,0,,"Pitch carbonization sits on the feedstock path, not on the cell floor."
 foil_mill,foil rolling mill,False,0,,Aluminum foil rolling sits on the feedstock path. Copper plating is not on this line.
 separator_line,separator stretch line,False,0,,"Separator extrusion and stretch sit on the feedstock path, not on the cell floor."
 electrolyte_plant,electrolyte synthesis plant,False,0,,The blend tank sits on the feedstock path. NaPF6 salt is bought. Salt synthesis stays off this line.

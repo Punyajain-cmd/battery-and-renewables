@@ -1,0 +1,7 @@
+kind,material,year,fraction,tonnes
+recovery target,Li,2027,0.5,33.78030203939811
+recovery target,Li,2031,0.8,54.04848326303698
+recovery target,Cu,2027,0.9,344.98313166835584
+recovery target,Cu,2031,0.95,364.1488612054867
+recycled content required,Li,2031,0.06,54.99790816197166
+recycled content required,Li,2036,0.12,109.99581632394332

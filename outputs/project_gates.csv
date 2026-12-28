@@ -18,8 +18,20 @@ NFPP modeled cell bill,closed,"EES 2025 Table 3 prismatic NFPP masses, including
 NFPP cell line,closed,21 processes on the same 14 machine designs. Both electrodes use aluminum foil and aluminum tabs. Fill hold −40 °C.
 NFPP receiving window,closed,"CellEst capacity floor 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window. A Gelon 95 mAh/g lot still fails."
 hard carbon receiving window,closed,"CellEst capacity floor 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window. A typical 324.6 mAh/g lot still fails."
-precursor buy,closed,"EES 2025 stoichiometric precursor masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat. FePO4 inputs are scaled from the 0.91 kg Table S32 output."
+precursor buy,closed,"EES 2025 stoichiometric precursor masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat. FePO4 inputs follow the S25 stoichiometry per kilogram of FePO4."
 cell material buy,closed,"10 GWh planning buy of coats, foils, separator, electrolyte, and cans. LFP inactive masses come from the planning bill. NFPP foil, separator, electrolyte, and housing stay on the EES modeled bill. Tab and wrap stay off."
+stack geometry,closed,"38 cathode, 39 anode, and 76 separator layers make a 12.5 mm stack inside a 12.9 mm can."
+electrolyte split,closed,"LFP electrolyte is split into LiPF6, EC, EMC, and VC from a measured 25 °C density."
+solvent demand,closed,"NMP and water per started kWh, with 98% NMP recovery."
+plant energy,closed,Feedstock utilities from EES 2025 and a Degen and Schütte cell-production reference.
+carbon footprint,closed,"EES 2025 material factors and whole-cell references, plus energy emissions on two grids."
+hard-carbon precursor,closed,"Pitch stays the hard-carbon feed. Resin, coconut shell, and lignin are comparison cases."
+throughput,closed,Machine counts for a 10 GWh year on 300 operating days.
+vehicle pack,closed,"125 blade cells in series give 400 V and 80.8 kWh, using BYD Han cell-to-pack ratios."
+storage container,closed,483 NFPP cells in series stay under 1500 V in a 20 ft container.
+scrap recovery,closed,Scrap inventory and EU 2023/1542 recovery targets. Recovered LFP returns through the receiving window.
+renewable supply,closed,Solar PV and onshore wind sized to each line's yearly electricity.
+quality plan,closed,Control checks for both lines. Unmeasured tolerances stay open.
 line yield,open,The 90% split is a planning model. Replace it with counted cells.
 LFP lot,open,"On-site powder must pass the receiving window, including 154 mAh/g."
 graphite lot,open,"On-site graphite must pass the Xingyao window, including D50 14–18 µm."

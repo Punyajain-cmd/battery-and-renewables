@@ -1,0 +1,14 @@
+step,electricity_kwh_per_kwh,gas_kwh_per_kwh,electricity_gwh,gas_gwh
+mixing,0.13,0.0,1.3,0.0
+coating and drying,0.92,10.1,9.200000000000001,101.0
+calendering,0.53,0.0,5.300000000000001,0.0
+slitting,0.16,0.0,1.6,0.0
+vacuum drying,0.04,1.57,0.4,15.700000000000001
+"winding, read as stacking",0.25,0.0,2.5,0.0
+assembling,1.59,0.0,15.9,0.0
+washing,1.98,0.0,19.8,0.0
+formation,9.92,0.25,99.2,2.5
+aging,0.0,0.4,0.0,4.0
+testing,0.99,0.0,9.9,0.0
+handling,1.98,0.0,19.8,0.0
+dry rooms,1.62,9.06,16.200000000000003,90.60000000000001

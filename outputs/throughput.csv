@@ -1,0 +1,41 @@
+line,item,value,unit,note
+LFP,operating hours,7200.0,h/year,"300 days, 24 h"
+LFP,started energy rate,1388.889,kWh/h,
+LFP,cells started,15470297.03,cells/year,
+LFP,cell rate,35.811,cells/min,
+LFP,cathode foil area,52.083,million m²/year,
+LFP,cathode lanes on web,2,lanes,300 mm web
+LFP,cathode coaters,32,machines,"35 m/min, two passes"
+LFP,cathode coaters on a 750 mm web,11,machines,industrial web comparison
+LFP,cathode calenders,10,machines,60 m/min
+LFP,anode foil area,54.567,million m²/year,
+LFP,anode lanes on web,2,lanes,300 mm web
+LFP,anode coaters,33,machines,"35 m/min, two passes"
+LFP,anode coaters on a 750 mm web,11,machines,industrial web comparison
+LFP,anode calenders,10,machines,60 m/min
+LFP,slitters,15,machines,"80 m/min, both electrodes"
+LFP,sheets stacked,2662.109,sheets/min,
+LFP,stackers,45,machines,60 sheets/min
+LFP,formation and aging positions at 1.5 weeks,513387,positions,one cell per position
+LFP,formation and aging positions at 3 weeks,1026773,positions,one cell per position
+LFP,cells shipped,13923267.327,cells/year,
+NFPP,operating hours,7200.0,h/year,"300 days, 24 h"
+NFPP,started energy rate,1388.889,kWh/h,
+NFPP,cells started,42444821.732,cells/year,
+NFPP,cell rate,98.252,cells/min,
+NFPP,cathode foil area,67.217,million m²/year,
+NFPP,cathode lanes on web,3,lanes,300 mm web
+NFPP,cathode coaters,35,machines,"35 m/min, two passes"
+NFPP,cathode coaters on a 750 mm web,13,machines,industrial web comparison
+NFPP,cathode calenders,11,machines,60 m/min
+NFPP,anode foil area,73.529,million m²/year,
+NFPP,anode lanes on web,3,lanes,300 mm web
+NFPP,anode coaters,37,machines,"35 m/min, two passes"
+NFPP,anode coaters on a 750 mm web,14,machines,industrial web comparison
+NFPP,anode calenders,11,machines,60 m/min
+NFPP,slitters,16,machines,"80 m/min, both electrodes"
+NFPP,sheets stacked,12719.966,sheets/min,
+NFPP,stackers,212,machines,60 sheets/min
+NFPP,formation and aging positions at 1.5 weeks,1408544,positions,one cell per position
+NFPP,formation and aging positions at 3 weeks,2817088,positions,one cell per position
+NFPP,cells shipped,38200339.559,cells/year,

@@ -1,0 +1,5 @@
+line,electrode,solvent,solids_wt_percent,kg_per_started_kwh,circulating_tonnes,recovery_fraction,makeup_tonnes,basis
+LFP,cathode,NMP,50.0,2.216312056737589,22163.120567375892,0.98,443.26241134751825,planning recipe
+LFP,anode,water,45.0,1.1908698664651047,11908.698664651049,0.0,11908.698664651049,planning recipe
+NFPP,cathode,NMP,70.0,1.1902645878827893,11902.645878827894,0.98,238.0529175765581,EES SI Table S3 solids
+NFPP,anode,water,50.0,1.2285355298059475,12285.355298059474,0.0,12285.355298059474,EES SI Table S3 solids

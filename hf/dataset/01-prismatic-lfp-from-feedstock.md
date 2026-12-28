@@ -1,7 +1,7 @@
 # Prismatic LFP cells from traded feedstocks
 
 Punya Malaiya Jain  
-Design note, 26 December 2026
+Design note, 28 December 2026
 
 ## Abstract
 
@@ -19,7 +19,7 @@ A 1 GWh fleet of 60 kWh packs is 16,667 vehicles. A 100 kW permanent-magnet moto
 
 Twenty-three feedstock steps turn iron sulfate, phosphoric acid, lithium carbonate, glucose, coke, pitch, aluminum, copper, polyethylene, and bought LiPF6 into the materials the cell line receives. LiPF6 salt synthesis stays off the line. Copper foil is plated on a drum. The cell line itself has 21 processes, 16 materials that stay in the cell, and 14 machine designs, 17 units before extra formation channels. Cathode and anode do not share a mixer, coater, or calender. One slitter runs both campaigns after a clean-down. The dry room runs from stack through fill. Formation, age, and grade share one channel design.
 
-Forty-one editable STEP assemblies sit in `cad/step`. They are mechanism models for editing. They are not tolerance drawings. The calender planning design is a 300 mm web, 300 mm rolls, 340 mm face, and a 1000 N/mm design line load, which is 340 kN at the nip. Midspan deflection of a simply supported steel roll is 2.19 µm. That load is machine capability. It is not a load this electrode has been shown to need.
+Forty-one editable STEP machine assemblies sit in `cad/step`, alongside twelve cell, system, and site models. They are mechanism models for editing. They are not tolerance drawings. The calender planning design is a 300 mm web, 300 mm rolls, 340 mm face, and a 1000 N/mm design line load, which is 340 kN at the nip. Midspan deflection of a simply supported steel roll is 2.19 µm. That load is machine capability. It is not a load this electrode has been shown to need.
 
 ## 3. Planning recipes and the cell bill
 
@@ -34,8 +34,8 @@ Per started kWh the planning bill is:
 | Graphite | 0.955 |
 | Anode coat | 0.974 |
 | Aluminum foil | 0.183 |
-| Copper foil | 0.381 |
-| Separator | 0.058 |
+| Copper foil | 0.391 |
+| Separator | 0.117 |
 | Electrolyte | 0.406 |
 | Can shell | 0.301 |
 
@@ -45,9 +45,9 @@ The can shell uses the Yang and Wang blade-cell outer size of 118 × 905 × 13.5
 
 On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh. After an 80% recoat credit, the buy is 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon. Nickel, cobalt, and rare earths are 0 t. The 90% split is a planning model fitted to public yield statements. Counted cells replace it.
 
-The same net cathode powder, scaled by the EES 2025 stoichiometric factors with no processing losses, buys 18,434 t FePO4, 4,457 t Li2CO3, and 2,633 t glucose. Making that FePO4 buys 20,257 t FeSO4, 13,167 t H3PO4, 2,228 t H2O2, and 5,469 t NaOH. Table S32 lists those inputs against 0.91 kg of FePO4 output, so the buy scales them by 1/0.91. Synthetic graphite buys 10,946 t green coke, from the EES factor of 1.179 kg green coke per kg graphite. The SI omitted the pitch coat, so no pitch-coat mass is added. Those figures are planning precursor masses. They are not a weighed plant inventory.
+The same net cathode powder, scaled by the EES 2025 stoichiometric factors with no processing losses, buys 18,434 t FePO4, 4,457 t Li2CO3, and 2,633 t glucose. Making that FePO4 buys 18,434 t FeSO4, 11,982 t H3PO4, 2,028 t H2O2, and 4,977 t NaOH. Table S32 prints 0.91 kg of FePO4 output, but its inputs match the stoichiometry of 1 kg FePO4, so they are read per kilogram. Synthetic graphite buys 10,946 t green coke, from the EES factor of 1.179 kg green coke per kg graphite. The SI omitted the pitch coat, so no pitch-coat mass is added. Those figures are planning precursor masses. They are not a weighed plant inventory.
 
-The 10 GWh LFP cell-material buy, with powders net of recoat, is 20,257 t LFP, 9,285 t graphite, 665 t carbon black, 665 t PVDF, 97 t CMC, 97 t SBR, 1,828 t aluminum foil, 3,811 t copper foil, 585 t separator, 4,063 t electrolyte, and 3,007 t geometric can shell. VC is 81 t, which is 2 wt% of that electrolyte mass. Tab and wrap stay off the buy.
+The 10 GWh LFP cell-material buy, with powders net of recoat, is 20,257 t LFP, 9,285 t graphite, 665 t carbon black, 665 t PVDF, 97 t CMC, 97 t SBR, 1,828 t aluminum foil, 3,911 t copper foil, 1,170 t separator, 4,063 t electrolyte, and 3,007 t geometric can shell. VC is 81 t, which is 2 wt% of that electrolyte mass. Tab and wrap stay off the buy. Copper foil includes the 39th anode sheet. Separator mass counts one layer on each of the 76 coated cathode faces.
 
 ## 4. Heat treatments
 

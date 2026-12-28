@@ -20,19 +20,21 @@
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
     a { color: #1d4ed8; }
+    .calc { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px; }
+    .calc select, .calc input { font: inherit; }
     @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <main>
-    <p class="note">Design note, 26 December 2026. Planning numbers are labeled. This line has not run.</p>
+    <p class="note">Design note, 28 December 2026. Planning numbers are labeled. This line has not run.</p>
     <h1>Prismatic LFP cells from traded feedstocks</h1>
     <p class="lede">The first line is prismatic LFP at $56.1/kWh, with no nickel, cobalt, or rare earths in the cell. NFPP is the lithium-free storage alternative at $57.3/kWh. The motor stays off the cell line.</p>
 
     <div class="stats">
-      <div class="stat"><strong>21</strong> design choices closed</div>
+      <div class="stat"><strong>33</strong> design choices closed</div>
       <div class="stat"><strong>8</strong> gates waiting on a measured lot</div>
-      <div class="stat"><strong>41</strong> STEP machine assemblies</div>
+      <div class="stat"><strong>53</strong> STEP assemblies</div>
     </div>
 
     <h2>Closed choices</h2>
@@ -49,7 +51,7 @@
         <tr><td>NFPP cell line</td><td>21 processes on the same 14 machine designs. Aluminum foil and aluminum tabs on both electrodes. Fill hold −40 °C.</td></tr>
         <tr><td>NFPP receiving window</td><td>CellEst 128 mAh/g and $4.13/kg, plus the Gelon NFPP-A2 physical window. A Gelon 95 mAh/g lot still fails.</td></tr>
         <tr><td>Hard carbon receiving window</td><td>CellEst 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window. A typical 324.6 mAh/g lot still fails.</td></tr>
-        <tr><td>Precursor buy</td><td>EES 2025 stoichiometric masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat. FePO4 inputs are scaled from the 0.91 kg Table S32 output.</td></tr>
+        <tr><td>Precursor buy</td><td>EES 2025 stoichiometric masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat. FePO4 inputs follow the S25 stoichiometry per kilogram of FePO4.</td></tr>
         <tr><td>Cell material buy</td><td>10 GWh planning buy of coats, foils, separator, electrolyte, and cans. Tab and wrap stay off.</td></tr>
       </tbody>
     </table>
@@ -62,8 +64,8 @@
         <tr><td>Cathode coat</td><td>2.216</td></tr>
         <tr><td>Anode coat</td><td>0.974</td></tr>
         <tr><td>Aluminum foil</td><td>0.183</td></tr>
-        <tr><td>Copper foil</td><td>0.381</td></tr>
-        <tr><td>Separator</td><td>0.058</td></tr>
+        <tr><td>Copper foil</td><td>0.391</td></tr>
+        <tr><td>Separator</td><td>0.117</td></tr>
         <tr><td>Electrolyte</td><td>0.406</td></tr>
         <tr><td>Can shell</td><td>0.301</td></tr>
       </tbody>
@@ -92,6 +94,33 @@
       </tbody>
     </table>
 
+    <h2>Factory, products, and recovery</h2>
+    <p class="note">Planning figures for a 10 GWh start on each line.</p>
+    <table>
+      <thead><tr><th>Item</th><th>LFP</th><th>NFPP</th></tr></thead>
+      <tbody>
+        <tr><td>Electricity per year</td><td>378 GWh</td><td>232 GWh</td></tr>
+        <tr><td>Natural gas per year</td><td>366 GWh</td><td>391 GWh</td></tr>
+        <tr><td>EES whole-cell footprint</td><td>76.1 kg CO2-eq/kWh</td><td>73.4 kg CO2-eq/kWh</td></tr>
+        <tr><td>Cells started per minute</td><td>35.8</td><td>98.3</td></tr>
+        <tr><td>NMP makeup per year</td><td>443 t</td><td>238 t</td></tr>
+        <tr><td>Solar PV to match electricity</td><td>248 MW</td><td>152 MW</td></tr>
+        <tr><td>Product</td><td>400 V, 80.8 kWh pack</td><td>3.3 MWh storage container</td></tr>
+        <tr><td>Products per year</td><td>111,386</td><td>2,727</td></tr>
+      </tbody>
+    </table>
+    <p>LFP scrap holds 67.6 t of lithium a year. At the EU 2031 recovery target, 54.0 t returns to LFP synthesis.</p>
+
+    <h2>Scale calculator</h2>
+    <div class="calc">
+      <label>Line <select id="line"><option>LFP</option><option>NFPP</option></select></label>
+      <label>Started capacity <input id="gwh" type="range" min="1" max="50" value="10"> <output id="gwh-out">10 GWh</output></label>
+    </div>
+    <table>
+      <thead><tr><th>Planning result</th><th>Value</th></tr></thead>
+      <tbody id="calc-body"></tbody>
+    </table>
+
     <h2>Still measured</h2>
     <ul>
       <li>Counted line yield. The 90% split is a planning model.</li>
@@ -108,10 +137,35 @@
     <ul>
       <li><a href="paper-lfp.html">Prismatic LFP cells from traded feedstocks</a></li>
       <li><a href="paper-nfpp.html">NFPP and hard carbon as the lithium-free storage line</a></li>
+      <li><a href="paper-systems.html">Plant energy, battery systems, and scrap recovery</a></li>
     </ul>
 
     <h2>Code and data</h2>
-    <p>The model, tests, STEP assemblies, and CSV outputs are in the project repository. A 10 GWh LFP start at the planning yield ships 9 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit. The stoichiometric LFP precursor buy is 18,434 t FePO4, 4,457 t Li2CO3, 2,633 t glucose, 20,257 t FeSO4, 13,167 t H3PO4, 2,228 t H2O2, and 5,469 t NaOH. Graphite buys 10,946 t green coke. A 10 GWh NFPP start buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. The NFPP precursor buy includes 8,461 t Na2CO3 and 17,459 t pitch. This is the finished design. Eight gates stay open until a lot is measured.</p>
+    <p>The model, tests, STEP assemblies, and CSV outputs are in the project repository. A 10 GWh LFP start at the planning yield ships 9 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit. The stoichiometric LFP precursor buy is 18,434 t FePO4, 4,457 t Li2CO3, 2,633 t glucose, 18,434 t FeSO4, 11,982 t H3PO4, 2,028 t H2O2, and 4,977 t NaOH. Graphite buys 10,946 t green coke. A 10 GWh NFPP start buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. The NFPP precursor buy includes 8,461 t Na2CO3 and 17,459 t pitch. Eight gates stay open until a lot is measured.</p>
   </main>
+  <script>
+    const perGwh = {"LFP": {"good": 0.9, "cells": 1392326.7327, "elec": 37.7618, "gas": 36.5772, "pv": 24.7742, "cost": 50.49, "carrier": "Li", "carrierT": 91.6632}, "NFPP": {"good": 0.9, "cells": 3820033.9559, "elec": 23.1661, "gas": 39.0679, "pv": 15.1984, "cost": 51.57, "carrier": "Na", "carrierT": 397.4119}};
+    const line = document.getElementById("line");
+    const gwh = document.getElementById("gwh");
+    const fmt = (v, d = 0) => v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+    function render() {
+      const d = perGwh[line.value];
+      const n = Number(gwh.value);
+      document.getElementById("gwh-out").textContent = n + " GWh";
+      const rows = [
+        ["Shipped energy", fmt(d.good * n, 1) + " GWh"],
+        ["Cells shipped", fmt(d.cells * n)],
+        [d.carrier + " in started cathodes", fmt(d.carrierT * n) + " t"],
+        ["Electricity", fmt(d.elec * n) + " GWh"],
+        ["Natural gas", fmt(d.gas * n) + " GWh"],
+        ["Solar PV to match electricity", fmt(d.pv * n) + " MW"],
+        ["Cell cost at CellEst prices", "$" + fmt(d.cost * n) + " million"],
+      ];
+      document.getElementById("calc-body").innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+    }
+    line.addEventListener("change", render);
+    gwh.addEventListener("input", render);
+    render();
+  </script>
 </body>
 </html>

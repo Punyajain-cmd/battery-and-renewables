@@ -1,0 +1,29 @@
+cell,item,value
+LFP blade,cathode_active_mg_cm2,20.0
+LFP blade,cathode_coat_mg_cm2,21.2766
+LFP blade,cathode_calculated_um,88.1562
+LFP blade,cathode_published_um,75.6
+LFP blade,anode_active_mg_cm2,9.1667
+LFP blade,anode_coat_mg_cm2,9.3537
+LFP blade,anode_calculated_um,57.4643
+LFP blade,anode_published_um,56.8
+LFP blade,cathode_layers,38
+LFP blade,anode_layers,39
+LFP blade,separator_layers,76
+LFP blade,stack_mm,12.502
+LFP blade,inner_can_mm,12.9
+LFP blade,clearance_mm,0.398
+LFP blade,geometric_ah,217.4299
+LFP blade,published_ah,202.0
+LFP blade,wh_per_kg,185.0187
+LFP blade,wh_per_l,448.3705
+NFPP modeled prismatic,cathode_active_mg_cm2,20.0392
+NFPP modeled prismatic,cathode_areal_mah_cm2,2.561
+NFPP modeled prismatic,anode_areal_mah_cm2,2.8171
+NFPP modeled prismatic,anode_active_mg_cm2,8.6819
+NFPP modeled prismatic,cathode_published_um,90.0
+NFPP modeled prismatic,cathode_layers,66.0433
+NFPP modeled prismatic,anode_layers,68.0555
+NFPP modeled prismatic,separator_layers,136.0153
+NFPP modeled prismatic,wh_per_kg,125.9624
+NFPP modeled prismatic,wh_per_l,261.7778

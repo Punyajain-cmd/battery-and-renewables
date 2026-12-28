@@ -7,7 +7,7 @@ const closed = [
   ["Cell line", "21 processes, 16 materials in the cell, 14 machine designs."],
   ["LFP feedstock path", "23 steps from traded feedstocks to the materials the cell line receives."],
   ["NFPP feedstock path", "18 steps from iron phosphate, soda ash, phosphoric acid, glucose, and pitch. NaPF6 is bought."],
-  ["Machine models", "41 editable STEP assemblies in cad/step."],
+  ["Machine models", "53 editable STEP assemblies in cad/step: 41 machines and 12 cell, system, and site models."],
   ["LFP coats and fill", "Cathode 94/3/3. Anode 98/1/1. Electrolyte 1 M LiPF6 EC/EMC 3:7 plus 2 wt% VC. Fill hold −50 °C."],
   ["LFP cell bill", "Coat, foil, separator, electrolyte, and a geometric 0.3 mm can shell. Tab and wrap stay off the bill."],
   ["NFPP planning recipe", "Cathode 97/1/0.1/1.9. Anode 95/2/3. Both coats on aluminum foil. Fill hold −40 °C."],
@@ -18,6 +18,9 @@ const closed = [
   ["Hard carbon receiving window", "CellEst 325 mAh/g and $5.2/kg, plus the NHC-B1 physical window."],
   ["Precursor buy", "EES 2025 stoichiometric masses for LFP, FePO4, NFPP, pitch hard carbon, and green coke, net of recoat."],
   ["Cell material buy", "10 GWh planning buy of coats, foils, separator, electrolyte, and cans. Tab and wrap stay off."],
+  ["Plant energy", "378 GWh electricity for a 10 GWh LFP start and 232 GWh for NFPP."],
+  ["Packs and storage", "400 V, 80.8 kWh LFP pack and a 3.3 MWh NFPP container."],
+  ["Scrap recovery", "Scrap inventory with EU 2023/1542 recovery targets."]
 ];
 
 const open = [
@@ -35,8 +38,8 @@ const bill = [
   ["LFP cathode coat", "2.216", "LFP plus 3 wt% carbon black and 3 wt% PVDF"],
   ["LFP anode coat", "0.974", "Graphite plus 1 wt% CMC and 1 wt% SBR"],
   ["LFP aluminum foil", "0.183", "13 µm foil on the LFP cathode"],
-  ["LFP copper foil", "0.381", "8 µm foil on the LFP anode"],
-  ["LFP separator", "0.058", "Anode foil area at 0.011 kg/m²"],
+  ["LFP copper foil", "0.391", "8 µm foil on 39 anode sheets"],
+  ["LFP separator", "0.117", "76 layers at 0.011 kg/m²"],
   ["LFP electrolyte", "0.406", "Planning fill 1.3 g/Ah"],
   ["LFP can shell", "0.301", "Geometric 0.3 mm shell on the 202 Ah blade-cell outer size"],
   ["NFPP cathode coat", "2.777", "ChemSusChem planning coat"],
@@ -50,10 +53,10 @@ const precursors = [
   ["LFP FePO4", "18,434", "0.91 kg per kg carbon-coated LFP"],
   ["LFP Li2CO3", "4,457", "0.22 kg per kg carbon-coated LFP"],
   ["LFP glucose", "2,633", "0.13 kg per kg carbon-coated LFP"],
-  ["LFP FeSO4", "20,257", "1.00 kg per 0.91 kg FePO4"],
-  ["LFP H3PO4", "13,167", "0.65 kg per 0.91 kg FePO4"],
-  ["LFP H2O2", "2,228", "0.11 kg per 0.91 kg FePO4"],
-  ["LFP NaOH", "5,469", "0.27 kg per 0.91 kg FePO4"],
+  ["LFP FeSO4", "18,434", "1.00 kg per kg FePO4"],
+  ["LFP H3PO4", "11,982", "0.65 kg per kg FePO4"],
+  ["LFP H2O2", "2,028", "0.11 kg per kg FePO4"],
+  ["LFP NaOH", "4,977", "0.27 kg per kg FePO4"],
   ["Graphite green coke", "10,946", "1.179 kg per kg synthetic graphite"],
   ["NFPP FePO4", "18,074", "0.690 kg per kg carbon-coated NFPP"],
   ["NFPP Na2CO3", "8,461", "0.323 kg per kg carbon-coated NFPP"],
@@ -66,20 +69,20 @@ export default function ProjectCloseout() {
   return (
     <Stack gap={28}>
       <Stack gap={8}>
-        <H1>Battery manufacturing project close-out</H1>
+        <H1>Battery manufacturing design status</H1>
         <Text tone="secondary">
-          Finished design on 27 Dec 2026. Recipes, bills, and precursor masses are planning starts from published formulations, modeled cells, and stoichiometric factors. Open items need a measured lot from this line.
+          Design status on 28 Dec 2026. Recipes, bills, and precursor masses are planning starts from published formulations, modeled cells, and stoichiometric factors. Open items need a measured lot from this line.
         </Text>
       </Stack>
 
       <Grid columns={3} gap={16}>
-        <Stat value="21" label="Design choices closed" />
+        <Stat value="33" label="Design choices closed" />
         <Stat value="8" label="Gates waiting on a measured lot" />
-        <Stat value="41" label="STEP machine assemblies" />
+        <Stat value="53" label="STEP assemblies" />
       </Grid>
 
-      <Callout tone="info" title="What finished means here">
-        This is the finished design. Chemistry, both feedstock paths, both cell lines, machine models, recipes, bills, receiving windows, precursor buys, and cell-material buys are specified. Yield, powder acceptance, heat-setpoint lock, recipe confirmation, and the NFPP lot stay open because this line has not run. Tab and wrap masses stay off because no published gram mass is attached.
+      <Callout tone="info" title="What is closed here">
+        Chemistry, both feedstock paths, both cell lines, machine models, recipes, bills, receiving windows, precursor buys, cell-material buys, plant energy, packs, storage, and scrap recovery are specified. Yield, powder acceptance, heat-setpoint lock, recipe confirmation, and the NFPP lot stay open because this line has not run. Tab and wrap masses stay off because no published gram mass is attached.
       </Callout>
 
       <Stack gap={12}>

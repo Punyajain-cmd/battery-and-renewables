@@ -1,4 +1,4 @@
-"""The four workstreams that follow from the manufacturing focus."""
+"""The workstreams that follow from the manufacturing focus."""
 
 from __future__ import annotations
 
@@ -67,5 +67,26 @@ PROJECTS = (
             "Rare-earth oxide kilograms per vehicle, and cell rare-earth kilograms, "
             "reported as two numbers."
         ),
+    },
+    {
+        "id": "05-plant-energy-and-carbon",
+        "title": "Plant energy, carbon, and renewable supply",
+        "why": "Graphitization, formation, drying, and dry rooms set most of the energy the plant uses.",
+        "first_gate": "Meter electricity and gas on the first line and compare them with the planning inventory.",
+        "measure": "kWh of electricity and gas, and kg CO2-eq, per good kWh.",
+    },
+    {
+        "id": "06-packs-and-storage",
+        "title": "Vehicle packs and storage containers",
+        "why": "Shipped cells become a 400 V vehicle pack or a 1500 V storage container.",
+        "first_gate": "Build one string and check isolation, balance, and temperature.",
+        "measure": "Pack Wh/kg, container kWh, and round-trip efficiency.",
+    },
+    {
+        "id": "07-scrap-recycling",
+        "title": "Scrap recovery",
+        "why": "Reject cells and assembly scrap hold lithium, iron phosphate, copper, and aluminum.",
+        "first_gate": "Return recovered FePO4 and Li2CO3 to LFP synthesis and pass the receiving window.",
+        "measure": "Share of lithium and copper recovered from scrap.",
     },
 )

@@ -1,0 +1,35 @@
+system,item,value
+"LFP vehicle pack, BYD Han energy class",series_cells,102
+"LFP vehicle pack, BYD Han energy class",nominal_v,326.4
+"LFP vehicle pack, BYD Han energy class",max_v,372.3
+"LFP vehicle pack, BYD Han energy class",energy_kwh,65.933
+"LFP vehicle pack, BYD Han energy class",cell_mass_kg,356.357
+"LFP vehicle pack, BYD Han energy class",pack_mass_kg,419.244
+"LFP vehicle pack, BYD Han energy class",pack_volume_l,237.177
+"LFP vehicle pack, BYD Han energy class",pack_wh_per_kg,157.266
+"LFP vehicle pack, BYD Han energy class",cell_cost_usd,3698.83
+"LFP vehicle pack, BYD Han energy class",packs_per_year,136502
+"LFP vehicle pack, 400 V motor bus",series_cells,125
+"LFP vehicle pack, 400 V motor bus",nominal_v,400.0
+"LFP vehicle pack, 400 V motor bus",max_v,456.25
+"LFP vehicle pack, 400 V motor bus",energy_kwh,80.8
+"LFP vehicle pack, 400 V motor bus",cell_mass_kg,436.712
+"LFP vehicle pack, 400 V motor bus",pack_mass_kg,513.779
+"LFP vehicle pack, 400 V motor bus",pack_volume_l,290.658
+"LFP vehicle pack, 400 V motor bus",pack_wh_per_kg,157.266
+"LFP vehicle pack, 400 V motor bus",cell_cost_usd,4532.88
+"LFP vehicle pack, 400 V motor bus",packs_per_year,111386
+NFPP storage container,series_cells,483
+NFPP storage container,parallel_strings,29
+NFPP storage container,cells,14007
+NFPP storage container,nominal_v,1400.7
+NFPP storage container,max_v,1497.3
+NFPP storage container,energy_kwh,3300.049
+NFPP storage container,cell_mass_kg,26198.693
+NFPP storage container,cell_volume_l,12606.3
+NFPP storage container,cell_cost_usd,189092.819
+NFPP storage container,delivered_kwh_per_cycle,2805.042
+NFPP storage container,power_kw_at_2h,1650.025
+NFPP storage container,power_kw_at_4h,825.012
+NFPP storage container,power_kw_at_8h,412.506
+NFPP storage container,containers_per_year,2727

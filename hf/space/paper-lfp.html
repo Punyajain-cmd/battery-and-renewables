@@ -18,7 +18,7 @@
 <body>
   <main>
     <p><a href="index.html">Back to the design page</a></p>
-    <p class="note">Punya Malaiya Jain · Design note, 26 December 2026</p>
+    <p class="note">Punya Malaiya Jain · Design note, 28 December 2026</p>
     <h1>Prismatic LFP cells from traded feedstocks</h1>
     <h2>Abstract</h2>
     <p>This note records a first-principles design for a prismatic lithium iron phosphate cell line that starts from traded feedstocks and uses no nickel, cobalt, or rare earths in the cell. The first line is prismatic LFP at the CellEst 3.0 China gigafactory cost of $56.1/kWh. NFPP is kept as the lithium-free storage alternative at $57.3/kWh. Motors stay off the cell line: an externally excited machine where the rotor can be cooled, otherwise induction. Planning recipes, heat starts, and the cell bill are labeled as planning. Measurement gates stay open because this line has not run.</p>
@@ -26,7 +26,7 @@
     <p>CellEst 3.0 prices prismatic cells in its China gigafactory case at $56.1/kWh for LFP, $57.3/kWh for NFPP, $54.4/kWh for NaNFM, and $69.2/kWh for NMC811. NaNFM is cheaper than LFP in that table and still contains nickel, so it is not the first line. The electrode balance uses CellEst Table 1, cell voltage equal to cathode potential minus anode potential, and an N/P ratio of 1.10. Started LFP cathode mass is 2.083 kg/kWh and started graphite mass is 0.955 kg/kWh. Active-material cost is $19.66 per started kWh. Rare earths in the cell are zero.</p>
     <p>A 1 GWh fleet of 60 kWh packs is 16,667 vehicles. Permanent-magnet motors at 100 kW would use 10.0 t of rare-earth oxide. The cells use none. With rotor cooling the program motor is externally excited, 36.7 kg and 0 kg magnet. Without rotor cooling it is induction, 47.0 kg and 0 kg magnet.</p>
     <h2>Feedstock path and cell line</h2>
-    <p>Twenty-three feedstock steps turn traded feeds into the materials the cell line receives. LiPF6 salt synthesis stays off the line. The cell line has 21 processes, 16 materials that stay in the cell, and 14 machine designs. Forty-one STEP assemblies are mechanism models for editing. The calender planning design is 340 kN at the nip and 2.19 µm midspan deflection. That load is machine capability.</p>
+    <p>Twenty-three feedstock steps turn traded feeds into the materials the cell line receives. LiPF6 salt synthesis stays off the line. The cell line has 21 processes, 16 materials that stay in the cell, and 14 machine designs. Forty-one STEP machine assemblies are mechanism models for editing. The calender planning design is 340 kN at the nip and 2.19 µm midspan deflection. That load is machine capability.</p>
     <h2>Planning bill per started kWh</h2>
     <table>
       <thead><tr><th>Material</th><th>kg</th></tr></thead>
@@ -36,13 +36,13 @@
         <tr><td>Graphite</td><td>0.955</td></tr>
         <tr><td>Anode coat</td><td>0.974</td></tr>
         <tr><td>Aluminum foil</td><td>0.183</td></tr>
-        <tr><td>Copper foil</td><td>0.381</td></tr>
-        <tr><td>Separator</td><td>0.058</td></tr>
+        <tr><td>Copper foil</td><td>0.391</td></tr>
+        <tr><td>Separator</td><td>0.117</td></tr>
         <tr><td>Electrolyte</td><td>0.406</td></tr>
         <tr><td>Can shell</td><td>0.301</td></tr>
       </tbody>
     </table>
-    <p>The can mass is a geometric 0.3 mm aluminum shell on the published 118 × 905 × 13.5 mm blade-cell outer size. It is not a weighed can. Tab and wrap masses stay off the bill. On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit. The stoichiometric precursor buy is 18,434 t FePO4, 4,457 t Li2CO3, 2,633 t glucose, 20,257 t FeSO4, 13,167 t H3PO4, 2,228 t H2O2, and 5,469 t NaOH. Graphite buys 10,946 t green coke. Table S32 inputs are scaled from the 0.91 kg FePO4 output. Those EES 2025 factors have no processing losses. The 10 GWh cell-material buy includes 1,828 t aluminum foil, 3,811 t copper foil, 585 t separator, 4,063 t electrolyte, and 3,007 t geometric can shell. Tab and wrap stay off the buy.</p>
+    <p>The can mass is a geometric 0.3 mm aluminum shell on the published 118 × 905 × 13.5 mm blade-cell outer size. It is not a weighed can. Tab and wrap masses stay off the bill. On a 10 GWh start at the 90% planning yield, the line ships 9.000 GWh and buys 891 t lithium, 7,171 t iron, 3,977 t phosphorus, and 9,285 t anode carbon after recoat credit. The stoichiometric precursor buy is 18,434 t FePO4, 4,457 t Li2CO3, 2,633 t glucose, 18,434 t FeSO4, 11,982 t H3PO4, 2,028 t H2O2, and 4,977 t NaOH. Graphite buys 10,946 t green coke. Table S32 prints 0.91 kg of FePO4 output, but its inputs match the stoichiometry of 1 kg FePO4, so they are read per kilogram. Those EES 2025 factors have no processing losses. The 10 GWh cell-material buy includes 1,828 t aluminum foil, 3,911 t copper foil, 1,170 t separator, 4,063 t electrolyte, and 3,007 t geometric can shell. Tab and wrap stay off the buy.</p>
     <h2>What remains measured</h2>
     <p>Counted yield, the LFP lot, the graphite lot, heat-setpoint lock, and recipe confirmation stay open. Heat ranges are published. No setpoint is locked. The LFP calcination sweep starts at 700 °C because a published 650 °C lot reached 151.2 mAh/g, under the 154 mAh/g floor.</p>
     <h2>Sources</h2>

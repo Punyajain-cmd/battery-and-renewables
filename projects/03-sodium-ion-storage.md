@@ -32,7 +32,7 @@ NFPP must pass `outputs/nfpp_powder_window.csv`: CellEst 128 mAh/g and $4.13/kg,
 
 ## Feedstock path
 
-`src/battery_mfg/nfpp_raw.py` is the 18-step path from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought. Heat steps are unlocked. A 10 GWh start on the planning yield buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. The stoichiometric precursor buy is 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, 3,274 t glucose, and 17,459 t pitch, plus 19,862 t FeSO4, 12,910 t H3PO4, 2,185 t H2O2, and 5,363 t NaOH. Read `outputs/nfpp_raw_to_cell.csv`, `outputs/nfpp_plant_buy.csv`, `outputs/nfpp_precursor_buy.csv`, and `outputs/nfpp_cell_material_buy.csv`.
+`src/battery_mfg/nfpp_raw.py` is the 18-step path from iron phosphate, soda ash, phosphoric acid, glucose, and pitch to the NFPP cell-line materials. NaPF6 is bought. Heat steps are unlocked. A 10 GWh start on the planning yield buys 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. The stoichiometric precursor buy is 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, 3,274 t glucose, and 17,459 t pitch, plus 18,074 t FeSO4, 11,748 t H3PO4, 1,988 t H2O2, and 4,880 t NaOH. Read `outputs/nfpp_raw_to_cell.csv`, `outputs/nfpp_plant_buy.csv`, `outputs/nfpp_precursor_buy.csv`, and `outputs/nfpp_cell_material_buy.csv`.
 
 ## Still measured on the first lot
 

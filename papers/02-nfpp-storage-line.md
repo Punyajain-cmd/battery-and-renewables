@@ -1,7 +1,7 @@
 # NFPP and hard carbon as the lithium-free storage line
 
 Punya Malaiya Jain  
-Design note, 26 December 2026
+Design note, 28 December 2026
 
 ## Abstract
 
@@ -77,7 +77,7 @@ Spray-dry examples sit at inlet 180 °C or 250 °C, with outlet about 80 °C. NF
 
 On a 10 GWh start at the same 90% planning yield and 80% recoat credit, the NFPP buy is 3,864 t sodium, 7,040 t iron, 5,206 t phosphorus, and 11,348 t anode carbon. Lithium, nickel, cobalt, and rare earths are 0 t.
 
-The same net powders, scaled by the EES 2025 stoichiometric factors with no processing losses, buy 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, and 3,274 t glucose for the cathode, plus 19,862 t FeSO4, 12,910 t H3PO4, 2,185 t H2O2, and 5,363 t NaOH to make the FePO4. Table S32 lists those FePO4 inputs against 0.91 kg of FePO4 output. Pitch hard carbon uses a 65% yield, so the net hard-carbon mass buys 17,459 t pitch. Those figures are planning precursor masses.
+The same net powders, scaled by the EES 2025 stoichiometric factors with no processing losses, buy 18,074 t FePO4, 8,461 t Na2CO3, 3,903 t H3PO4, and 3,274 t glucose for the cathode, plus 18,074 t FeSO4, 11,748 t H3PO4, 1,988 t H2O2, and 4,880 t NaOH to make the FePO4. Table S32 prints 0.91 kg of FePO4 output, but its inputs match the stoichiometry of 1 kg FePO4, so they are read per kilogram. Pitch hard carbon uses a 65% yield, so the net hard-carbon mass buys 17,459 t pitch. Those figures are planning precursor masses.
 
 The 10 GWh NFPP coat buy, with powders net of recoat, is 26,195 t NFPP, 11,348 t hard carbon, 278 t carbon black, 28 t CNT, 528 t PVDF, 246 t CMC, and 369 t SBR. The EES modeled inactive buy, kept separate from the ChemSusChem coat, is 3,786 t aluminum foil, 1,885 t separator, 18,353 t electrolyte, and 14,007 t housing.
 

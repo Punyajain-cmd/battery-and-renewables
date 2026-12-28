@@ -60,6 +60,13 @@ ELECTRODE_POROSITY = 0.27
 # Blade sheets: cathode 108 × 883 mm, anode 110 × 885 mm.
 CATHODE_SHEET_MM = (108.0, 883.0)
 ANODE_SHEET_MM = (110.0, 885.0)
+CATHODE_LAYERS = 38
+ANODE_LAYERS = 39
+CATHODE_COAT_UM = 75.6
+ANODE_COAT_UM = 56.8
+# One separator layer on each coated cathode face. The Gorsch teardown of
+# a 38-cathode Blade cell counted 78–79 layers, including the outer wraps.
+SEPARATOR_LAYERS = 2 * CATHODE_LAYERS
 # Yang and Wang blade-cell table: outer size 118 × 905 × 13.5 mm,
 # modeled weight 3493.7 g, capacity 202 Ah.
 BLADE_CELL_MM = (118.0, 905.0, 13.5)
@@ -124,9 +131,17 @@ def cathode_foil_m2_per_started_kwh() -> float:
 
 
 def anode_foil_m2_per_started_kwh() -> float:
+    """Anode foil area, including the overhang and the extra outer anode sheet."""
     cathode_area = CATHODE_SHEET_MM[0] * CATHODE_SHEET_MM[1]
     anode_area = ANODE_SHEET_MM[0] * ANODE_SHEET_MM[1]
-    return cathode_foil_m2_per_started_kwh() * (anode_area / cathode_area)
+    return cathode_foil_m2_per_started_kwh() * (anode_area / cathode_area) * (ANODE_LAYERS / CATHODE_LAYERS)
+
+
+def separator_m2_per_started_kwh() -> float:
+    """Separator area at the anode sheet size. Overhang past the anode is not published."""
+    cathode_area = CATHODE_SHEET_MM[0] * CATHODE_SHEET_MM[1]
+    anode_area = ANODE_SHEET_MM[0] * ANODE_SHEET_MM[1]
+    return cathode_foil_m2_per_started_kwh() * (anode_area / cathode_area) * (SEPARATOR_LAYERS / CATHODE_LAYERS)
 
 
 def blade_cell_kwh() -> float:
@@ -169,7 +184,7 @@ def cell_bill_kg_per_started_kwh() -> dict[str, float]:
         "anode_coat_kg": anode_coat,
         "aluminum_foil_kg": cathode_m2 * (AL_FOIL_UM * 1e-6) * ALUMINUM_KG_M3,
         "copper_foil_kg": anode_m2 * (CU_FOIL_UM * 1e-6) * COPPER_KG_M3,
-        "separator_kg": anode_m2 * SEPARATOR_KG_M2,
+        "separator_kg": separator_m2_per_started_kwh() * SEPARATOR_KG_M2,
         "electrolyte_kg": started_ah_per_kwh() * ELECTROLYTE_G_PER_AH / 1000.0,
         "can_shell_kg": blade_can_shell_kg() / blade_cell_kwh(),
         "modeled_cell_kg": (BLADE_CELL_WEIGHT_G / 1000.0) / blade_cell_kwh(),
